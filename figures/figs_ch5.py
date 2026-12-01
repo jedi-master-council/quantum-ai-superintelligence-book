@@ -99,7 +99,7 @@ def fig_5_5():
     im = ax.imshow(np.maximum(M, 1e-6), cmap=cm, norm=LogNorm(1e-4, M.max()), origin="lower",
                    extent=[fk[0] - 0.5, fk[-1] + 0.5, fk[0] - 0.5, fk[-1] + 0.5])
     ax.add_patch(plt.Rectangle((-3.5, -3.5), 7, 7, fill=False, ec=c("quantum"), lw=1.4, ls="--"))
-    ax.text(0, 3.75, "allowed by three re-uploads", ha="center", va="bottom", color=INK, fontsize=9.5,
+    ax.text(0, 3.75, "allowed by three re-uploads", ha="center", va="bottom", color=INK, fontsize=FS,
             bbox=dict(fc="white", ec="none", pad=0.3))
     ax.set_xticks(range(-6, 7, 2)); ax.set_yticks(range(-6, 7, 2))
     ax.set_xlabel("Frequency in feature $x_1$"); ax.set_ylabel("Frequency in feature $x_2$")

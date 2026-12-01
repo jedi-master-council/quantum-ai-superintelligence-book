@@ -12,7 +12,7 @@ def tidy(ax, grid="both"):
     ax.set_axisbelow(True)
 
 def lbl(ax, x, y, s, ha="left"):
-    ax.text(x, y, s, ha=ha, va="center", fontsize=9.5, zorder=6, bbox=dict(fc="white", ec="none", pad=0.4))
+    ax.text(x, y, s, ha=ha, va="center", fontsize=FS, zorder=6, bbox=dict(fc="white", ec="none", pad=0.4))
 
 def fig_11_1():
     H = 5.6; fig, ax = canvas(H)
@@ -67,8 +67,8 @@ def fig_11_3():
     for y, (n, a, b, k) in zip(yy, rows):
         ax.barh(y + 0.18, S[n][a], 0.34, color=f(k), ec=c(k), lw=1.0)
         ax.barh(y - 0.18, S[n][b], 0.34, color=c(k), ec=c(k), lw=1.0)
-        ax.text(S[n][a] * 1.15, y + 0.18, f"{S[n][a]:,}", va="center", fontsize=9.5)
-        ax.text(S[n][b] * 1.15, y - 0.18, f"{S[n][b]:,}", va="center", fontsize=9.5)
+        ax.text(S[n][a] * 1.15, y + 0.18, f"{S[n][a]:,}", va="center", fontsize=FS)
+        ax.text(S[n][b] * 1.15, y - 0.18, f"{S[n][b]:,}", va="center", fontsize=FS)
     ax.set_yticks(yy); ax.set_yticklabels([r[0] for r in rows]); ax.tick_params(axis="y", length=0)
     ax.set_xscale("log"); ax.set_xlim(10, 2e4); ax.set_xlabel("Bytes (logarithmic scale)")
     ax.axhline(2.5, color=GREY, lw=0.6)
@@ -88,7 +88,7 @@ def fig_11_4():
         ax.plot(xs, C["p_exposed"][k], color=c("secure"), ls=ls, lw=lw, label=f"migration starts {k}")
     for a, (lo, hi), yv in (("weights", (2, 5), 1.04), ("personal data", (10, 25), 1.04)):
         ax.annotate("", (lo, yv), (hi, yv), arrowprops=dict(arrowstyle="<->", color=GREY, lw=0.9), annotation_clip=False)
-        ax.text((lo + hi) / 2, yv + 0.02, a, ha="center", va="bottom", color=INK, fontsize=9.5)
+        ax.text((lo + hi) / 2, yv + 0.02, a, ha="center", va="bottom", color=INK, fontsize=FS)
     ax.set_xlim(0, 30); ax.set_ylim(0, 1.0)
     ax.set_xlabel("Years the asset must stay secret (shelf life)"); ax.set_ylabel("Probability of exposure")
     tidy(ax, grid="both")

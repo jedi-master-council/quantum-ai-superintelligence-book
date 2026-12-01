@@ -74,8 +74,8 @@ def fig_7_4():
     ax.semilogy(T, [fl(r["gaussian_error"]) for r in R], "--s", color=GREY, ms=4, lw=1.3, mfc="white", label="Gaussian pulse from the nominal model")
     ax.semilogy(T, [fl(r["drag_error"]) for r in R], ":^", color=GREY, ms=4, lw=1.5, mfc="white", label="with textbook DRAG correction")
     ax.semilogy(T, [fl(r["learned_error"]) for r in R], "-o", color=c("quantum"), ms=4, lw=1.8, label="tuned by a black-box optimiser")
-    ax.axhline(1e-3, color=GREY, lw=0.7, ls=(0, (4, 3))); ax.text(23.8, 8e-4, "error 0.001", ha="right", va="top", color=GREY, fontsize=9.5)
-    ax.text(23.8, 1.6e-7, "at or below $10^{-7}$", ha="right", va="bottom", color=c("quantum"), fontsize=9.5)
+    ax.axhline(1e-3, color=GREY, lw=0.7, ls=(0, (4, 3))); ax.text(23.8, 8e-4, "error 0.001", ha="right", va="top", color=GREY, fontsize=FS)
+    ax.text(23.8, 1.6e-7, "at or below $10^{-7}$", ha="right", va="bottom", color=c("quantum"), fontsize=FS)
     ax.set_xlabel("Gate duration (ns)"); ax.set_ylabel("Gate error"); ax.set_xticks(T); ax.set_ylim(5e-8, 0.5); ax.minorticks_off()
     ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -92,7 +92,7 @@ def fig_7_5():
         v = [C[n][key] for n in names]
         ax.bar(x + (k - 1) * w, v, w, color=fc, ec=col, lw=1.0, label=lab)
         for xi, vi in zip(x + (k - 1) * w, v):
-            ax.text(xi, vi + 1.5, f"{vi:.0f}", ha="center", va="bottom", fontsize=9.5)
+            ax.text(xi, vi + 1.5, f"{vi:.0f}", ha="center", va="bottom", fontsize=FS)
     ax.set_xticks(x); ax.set_xticklabels(labels); ax.set_ylabel("Two-qubit gates after compilation"); ax.set_ylim(0, 125)
     ax.yaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)

@@ -29,25 +29,25 @@ def fig_10_1():
     for xc, lab in zip(xs, labels):
         x2 = min(max(xc, 0.75), 3.75)
         arrow(ax, xc, ytop - bh - 0.10, x2, ey + 0.78, color=c("mind"))
-    ax.text(xs[0] - 0.62, 2.52, labels[0], ha="left", va="center", fontsize=9.5, color=INK,
+    ax.text(xs[0] - 0.62, 2.52, labels[0], ha="left", va="center", fontsize=FS, color=INK,
             bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
-    ax.text(xs[1] + 0.06, 2.52, labels[1], ha="left", va="center", fontsize=9.5, color=INK,
+    ax.text(xs[1] + 0.06, 2.52, labels[1], ha="left", va="center", fontsize=FS, color=INK,
             bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
-    ax.text(xs[2] + 0.06, 2.52, labels[2], ha="left", va="center", fontsize=9.5, color=INK,
+    ax.text(xs[2] + 0.06, 2.52, labels[2], ha="left", va="center", fontsize=FS, color=INK,
             bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     # quantum contributions at bottom
     box(ax, 0.04, 0.08, 2.10, 0.95, "quantum sensors (wearable\nMEG) improve recording", title="Plausible quantum role", k="quantum", align="left")
     box(ax, 2.36, 0.08, 2.10, 0.95, "quantum computers to run\nthe model: no evidence", title="Unsupported role", k="missing", align="left", ls="--")
     arrow(ax, 1.09, 1.03, 1.09, ey, color=c("quantum"), ls="--")
-    ax.text(1.16, 1.22, "better data", ha="left", va="center", fontsize=9.5, bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
+    ax.text(1.16, 1.22, "better data", ha="left", va="center", fontsize=FS, bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     arrow(ax, 3.41, 1.03, 3.41, ey, color=c("missing"), ls=":")
-    ax.text(3.48, 1.22, "speed-up?", ha="left", va="center", fontsize=9.5, bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
+    ax.text(3.48, 1.22, "speed-up?", ha="left", va="center", fontsize=FS, bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     save(fig, OUT, "Fig_10_1_emulation_pipeline")
 
 def fig_10_2():
     L = R["spiking"]; st, si = L["raster"]; st = np.array(st); si = np.array(si)
     fig = plt.figure(figsize=(W, 4.8))
-    a1 = fig.add_axes([0.13, 0.57, 0.84, 0.37]); a2 = fig.add_axes([0.13, 0.10, 0.84, 0.30])
+    a1 = fig.add_axes([0.13, 0.57, 0.84, 0.37]); a2 = fig.add_axes([0.13, 0.10, 0.74, 0.30])
     sel = si < 200
     e = sel & (si < 160); i = sel & (si >= 160)
     a1.scatter(st[e] * 1000, si[e], s=1.2, color=c("mind"), lw=0, label="excitatory")
@@ -58,13 +58,13 @@ def fig_10_2():
     tidy(a1, grid=None)
     d = L["drive"]; x = [k["nu_rel"] for k in d]
     a2.plot(x, [k["rate_E"] for k in d], "-o", color=c("mind"), ms=4, lw=1.6)
-    for k in d:
-        if 0.9 < k["nu_rel"] < 1.1:
-            a2.text(k["nu_rel"] + 0.08, k["rate_E"], f"CV {k['cv_isi']:.2f}", ha="left", va="center", fontsize=9.5)
-        elif k["nu_rel"] < 0.9:
-            a2.text(k["nu_rel"] - 0.04, k["rate_E"] + 2.5, f"CV {k['cv_isi']:.2f}", ha="center", va="bottom", fontsize=9.5)
-        else:
-            a2.text(k["nu_rel"] + 0.07, k["rate_E"] - 1.5, f"CV {k['cv_isi']:.2f}", ha="left", va="top", fontsize=9.5)
+    a2.plot([], [], "-o", color=c("mind"), ms=4, lw=1.6, label="mean rate (left axis)")
+    a3 = a2.twinx()
+    a3.plot(x, [k["cv_isi"] for k in d], "--s", color=GREY, ms=4, lw=1.3, mfc="white")
+    a2.plot([], [], "--s", color=GREY, ms=4, lw=1.3, mfc="white", label="CV of intervals (right axis)")
+    a3.set_ylim(0, 2.0); a3.set_yticks([0, 0.5, 1.0, 1.5, 2.0]); a3.set_ylabel("CV of intervals")
+    a3.spines["top"].set_visible(False)
+    a2.legend(loc="upper left", frameon=False)
     a2.set_xlabel("External drive (multiple of the threshold rate)"); a2.set_ylabel("Mean rate (Hz)")
     a2.set_ylim(0, 52); a2.set_xlim(0.6, 4.6)
     a2.text(0, 1.04, "(b) Firing rate and irregularity (CV of intervals) against drive", transform=a2.transAxes, ha="left", va="bottom")
@@ -76,17 +76,17 @@ def fig_10_3():
     pts = [(1986, 7e3, "C. elegans", (6, -2)), (2023, 5.48e5, "larval fly", (-56, 0)), (2024, 5.45e7, "adult fly", (7, -6)),
            (2024, 1.5e8, "human, 1 mm$^3$", (-78, 0)), (2025, 5e8, "mouse, 1 mm$^3$", (6, 2))]
     fig = plt.figure(figsize=(W, 3.9)); ax = fig.add_axes([0.15, 0.14, 0.82, 0.80])
-    ax.axhspan(5e10, 2e11, color=f("mind"), zorder=0); ax.text(1981, 1.1e11, "whole mouse brain", va="center", fontsize=9.5)
-    ax.axhspan(1e14, 1e15, color=f("mind"), zorder=0); ax.text(1981, 3.2e14, "whole human brain", va="center", fontsize=9.5)
+    ax.axhspan(5e10, 2e11, color=f("mind"), zorder=0); ax.text(1981, 1.1e11, "whole mouse brain", va="center", fontsize=FS)
+    ax.axhspan(1e14, 1e15, color=f("mind"), zorder=0); ax.text(1981, 3.2e14, "whole human brain", va="center", fontsize=FS)
     for x, y, lab, off in pts:
         ax.plot(x, y, "o", color=c("mind"), ms=5, zorder=3)
-        ax.annotate(lab, (x, y), xytext=off, textcoords="offset points", fontsize=9.5, va="center", zorder=4,
+        ax.annotate(lab, (x, y), xytext=off, textcoords="offset points", fontsize=FS, va="center", zorder=4,
                     bbox=dict(fc="white", ec="none", pad=0.3))
     # projection: median and 10-90 years per tenfold
     yrs = np.linspace(2025, 2075, 200)
     for T, ls in ((5.5, "-"), (3.0, ":"), (8.0, ":")):
         ax.plot(yrs, 5e8 * 10 ** ((yrs - 2025) / T), color=c("missing"), ls=ls, lw=1.4, zorder=2)
-    ax.text(2041, 2e7, "projection: tenfold every\n3, 5.5 or 8 years", fontsize=9.5, ha="left", va="center", color=INK,
+    ax.text(2030, 3e4, "projection: tenfold every\n3, 5.5 or 8 years", fontsize=FS, ha="left", va="center", color=INK,
             bbox=dict(fc="white", ec="none", pad=0.3))
     ax.set_yscale("log"); ax.set_xlim(1980, 2075); ax.set_ylim(1e3, 3e15)
     ax.set_xlabel("Year"); ax.set_ylabel("Synapses in largest connectome")
