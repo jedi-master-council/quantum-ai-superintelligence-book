@@ -24,7 +24,7 @@ NOW = 2025.0
 SURVEY_YEAR, Q10, Q50 = 2023.0, 2027.0, 2047.0
 
 # ---- Method 2: compute threshold (all values are assumptions to be changed) ---------
-GROWTH_OOM_PER_YEAR = (0.55, 0.75)   # 4-5x per year is 0.60-0.70 OOM per year (Epoch AI 2024)
+GROWTH_OOM_PER_YEAR = (0.55, 0.75)   # doubling every ~6 months (Sevilla et al. 2022) is ~0.6 OOM per year
 SLOWDOWN_YEAR = (2028.0, 2035.0)     # after this, growth falls to SLOW_OOM_PER_YEAR
 SLOW_OOM_PER_YEAR = 0.25
 REQUIRED_OOM_LOG10_MEDIAN = 4.0      # median: 4 OOM above the 2025 frontier
