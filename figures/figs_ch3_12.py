@@ -144,7 +144,44 @@ def fig_12_2():
     ax.text(rx + 0.08, (pos[0] + pos[4] + bh) / 2, "once a\nyear", ha="left", va="center", style="italic", color=GREY, linespacing=1.05)
     save(fig, OUT, "Fig_12_2_annual_review")
 
+E3 = json.load(open("data/lab3_extensions_results.json"))
+
+def fig_3_9():
+    C = E3["chsh"]
+    fig = plt.figure(figsize=(W, 2.6)); ax = fig.add_axes([0.20, 0.22, 0.76, 0.66])
+    rows = [("Ideal", C["ideal"]["S"], "today"), ("Fez noise", C["fez"]["S"], "quantum")]
+    for y, (lab, v, k) in zip((1, 0), rows):
+        ax.barh(y, v, 0.5, color=f(k), ec=c(k), lw=1.0); ax.text(2.95, y, f"S = {v:.3f}", va="center", fontsize=9.5)
+    ax.axvline(2.0, color=c("secure"), lw=1.2, ls="--"); ax.text(1.97, 1.55, "classical limit 2", ha="right", va="center", fontsize=9.5, color=INK)
+    ax.axvline(2 * np.sqrt(2), color=GREY, lw=1.0, ls=":"); ax.text(2.87, 1.55, "quantum limit 2.83", ha="left", va="center", fontsize=9.5, color=INK)
+    ax.set_yticks([1, 0]); ax.set_yticklabels([r[0] for r in rows]); ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 4.0); ax.set_ylim(-0.5, 1.8); ax.set_xlabel("CHSH value S")
+    ax.xaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
+    save(fig, OUT, "Fig_3_9_chsh")
+
+def fig_3_10():
+    K = E3["calibration"]
+    fig = plt.figure(figsize=(W, 4.3))
+    a1 = fig.add_axes([0.14, 0.60, 0.83, 0.31]); a2 = fig.add_axes([0.14, 0.14, 0.83, 0.29])
+    bins = np.logspace(-3, 0, 31)
+    a1.hist(np.clip(K["cz_errors"], 1e-3, 1), bins=bins, color=f("quantum"), ec=c("quantum"), lw=0.8)
+    a1.axvline(K["cz_error_quantiles"][1], color=INK, lw=1.0, ls="--")
+    a1.text(K["cz_error_quantiles"][1] * 1.15, a1.get_ylim()[1] * 0.85, f"median {K['cz_error_quantiles'][1]:.4f}", fontsize=9.5)
+    a1.set_xscale("log"); a1.set_ylabel("Qubit pairs")
+    a1.text(0, 1.05, f"(a) Error of the two-qubit (CZ) gate, {K['cz_pairs']} couplers", transform=a1.transAxes, ha="left", va="bottom")
+    a2.hist(np.clip(K["readout_errors"], 1e-3, 1), bins=bins, color=f("today"), ec=c("today"), lw=0.8)
+    a2.axvline(K["readout_error_quantiles"][1], color=INK, lw=1.0, ls="--")
+    a2.text(K["readout_error_quantiles"][1] * 1.15, a2.get_ylim()[1] * 0.85, f"median {K['readout_error_quantiles'][1]:.4f}", fontsize=9.5)
+    a2.set_xscale("log"); a2.set_ylabel("Qubits"); a2.set_xlabel("Error probability (logarithmic scale)")
+    a2.text(0, 1.05, f"(b) Readout error, {K['qubits']} qubits", transform=a2.transAxes, ha="left", va="bottom")
+    for a in (a1, a2):
+        a.set_xlim(1e-3, 1); a.minorticks_off()
+        a.yaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); a.set_axisbelow(True)
+        a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
+    save(fig, OUT, "Fig_3_10_calibration")
+
 if __name__ == "__main__":
-    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_12_1, fig_12_2):
+    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_3_9, fig_3_10, fig_12_1, fig_12_2):
         fn()
     print("done")
