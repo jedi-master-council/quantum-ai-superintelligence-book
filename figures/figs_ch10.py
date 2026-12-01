@@ -50,11 +50,11 @@ def fig_10_2():
     a1 = fig.add_axes([0.13, 0.57, 0.84, 0.37]); a2 = fig.add_axes([0.13, 0.10, 0.74, 0.30])
     sel = si < 200
     e = sel & (si < 160); i = sel & (si >= 160)
+    a1.axhspan(159.5, 202, color=f("secure"), zorder=0, lw=0)
     a1.scatter(st[e] * 1000, si[e], s=1.2, color=c("mind"), lw=0, label="excitatory")
     a1.scatter(st[i] * 1000, si[i], s=1.2, color=c("secure"), lw=0, label="inhibitory")
     a1.set_xlim(0, 250); a1.set_ylim(-2, 202); a1.set_xlabel("Time (ms)"); a1.set_ylabel("Neuron")
-    a1.text(0, 1.04, "(a) Spikes of 200 of 1,000 neurons", transform=a1.transAxes, ha="left", va="bottom")
-    a1.legend(loc="upper right", bbox_to_anchor=(1.03, 1.13), ncol=2, frameon=False, markerscale=5, handletextpad=0.2)
+    a1.text(0, 1.04, "(a) Spikes of 200 neurons; shaded rows: inhibitory", transform=a1.transAxes, ha="left", va="bottom")
     tidy(a1, grid=None)
     d = L["drive"]; x = [k["nu_rel"] for k in d]
     a2.plot(x, [k["rate_E"] for k in d], "-o", color=c("mind"), ms=4, lw=1.6)
@@ -67,7 +67,7 @@ def fig_10_2():
     a2.legend(loc="upper left", frameon=False)
     a2.set_xlabel("External drive (multiple of the threshold rate)"); a2.set_ylabel("Mean rate (Hz)")
     a2.set_ylim(0, 52); a2.set_xlim(0.6, 4.6)
-    a2.text(0, 1.04, "(b) Firing rate and irregularity (CV of intervals) against drive", transform=a2.transAxes, ha="left", va="bottom")
+    a2.text(0, 1.04, "(b) Firing rate and spike irregularity against drive", transform=a2.transAxes, ha="left", va="bottom")
     tidy(a2)
     save(fig, OUT, "Fig_10_2_spiking_network")
 
@@ -94,11 +94,11 @@ def fig_10_3():
     save(fig, OUT, "Fig_10_5_connectome_growth")
 
 def fig_10_4():
-    rows = [("Microtubule superposition,\nTegmark (2000)", 1e-20, 1e-13, "quantum"),
-            ("Microtubule superposition,\nHagan et al. (2002)", 1e-5, 1e-4, "quantum"),
+    rows = [("Microtubule\nsuperposition,\nTegmark (2000)", 1e-20, 1e-13, "quantum"),
+            ("Microtubule\nsuperposition,\nHagan et al. (2002)", 1e-5, 1e-4, "quantum"),
             ("Single spike\n(action potential)", 1e-3, 2e-3, "mind"),
             ("Neural firing and\nbrain rhythms", 1e-3, 1e-1, "mind")]
-    fig = plt.figure(figsize=(W, 2.9)); ax = fig.add_axes([0.38, 0.18, 0.59, 0.78])
+    fig = plt.figure(figsize=(W, 3.3)); ax = fig.add_axes([0.38, 0.16, 0.59, 0.81])
     for i, (lab, lo, hi, k) in enumerate(rows):
         y = len(rows) - 1 - i
         ax.barh(y, np.log10(hi) - np.log10(lo), left=np.log10(lo), height=0.5, color=f(k), ec=c(k), lw=1.0,

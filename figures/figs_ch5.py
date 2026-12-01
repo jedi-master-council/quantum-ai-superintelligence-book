@@ -18,7 +18,7 @@ def fig_5_1():
         for (kind, lab) in [("today", "x"), ("quantum", "θ"), ("quantum", "θ")]:
             for j, y in enumerate(yq):
                 t = (f"R$_Y$({lab}$_{j + 1}$)" if lab == "x" else "")
-                ax.add_patch(Rectangle((x, y - 0.17), bw, 0.34, fc=f(kind), ec=c(kind), lw=0.9, zorder=3))
+                ax.add_patch(Rectangle((x, y - 0.17), bw, 0.34, fc="white" if kind == "today" else f(kind), ec=c(kind), lw=0.9, hatch="////" if kind == "today" else None, zorder=3))
             x += bw + gap
         cx = x + 0.04
         ax.plot([cx, cx], yq, color=c("quantum"), lw=1.2, zorder=2)
@@ -35,7 +35,7 @@ def fig_5_1():
     ax.add_patch(Rectangle((mx - 0.02, yq[0] - 0.17), 0.30, 0.34, fc="white", ec=INK, lw=0.9, zorder=3))
     ax.text(mx + 0.13, yq[0], "Z", ha="center", va="center", zorder=4)
     # key
-    ax.add_patch(Rectangle((0.42, 0.10), 0.26, 0.22, fc=f("today"), ec=c("today"), lw=0.9))
+    ax.add_patch(Rectangle((0.42, 0.10), 0.26, 0.22, fc="white", ec=c("today"), lw=0.9, hatch="////"))
     ax.text(0.74, 0.21, "data: R$_Y$(x$_1$), R$_Y$(x$_2$)", va="center")
     ax.add_patch(Rectangle((2.45, 0.10), 0.26, 0.22, fc=f("quantum"), ec=c("quantum"), lw=0.9))
     ax.text(2.77, 0.21, "trainable rotations", va="center")
@@ -80,7 +80,7 @@ def fig_5_4():
     fig = plt.figure(figsize=(W, 3.6)); ax = fig.add_axes([0.03, 0.14, 0.94, 0.84])
     n = len(rows); ax.set_ylim(-0.6, n - 0.4); ax.invert_yaxis(); ax.set_xlim(0.5, 1.0)
     for i, (lab, acc, p, k) in enumerate(rows):
-        ax.barh(i + 0.12, acc - 0.5, left=0.5, height=0.36, color=f(k), ec=c(k), lw=0.9)
+        ax.barh(i + 0.12, acc - 0.5, left=0.5, height=0.36, color=f(k), ec=c(k), lw=0.9, hatch="////" if k == "quantum" else None)
         ax.text(0.505, i - 0.27, lab + (f"  ({p} parameters)" if p else ""), va="center")
         ax.text(acc + 0.004, i + 0.12, f"{acc:.3f}", va="center")
     ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ("left", "right", "top")]

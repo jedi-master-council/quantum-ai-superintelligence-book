@@ -16,13 +16,14 @@ def fig_2_1():
            ("Grace et al. survey", 2016, 2061, "agi", False), ("Grace et al. survey", 2023, 2047, "agi", False)]
     fig = plt.figure(figsize=(W, 3.9)); ax = fig.add_axes([0.13, 0.25, 0.84, 0.72])
     ax.axhspan(15, 25, color="#F1F3F5", zorder=0)
-    ax.text(1947, 24.4, "15 to 25 years ahead", va="top", style="italic", color=GREY)
-    off = {"Dartmouth proposal": (2, -1, "left"), "Turing": (2, 0, "left"), "Simon": (2, -2.5, "left"), "Vinge": (-2, 2.5, "right"),
+    ax.text(1947, 15.6, "15 to 25 years ahead", va="bottom", style="italic", color=GREY)
+    off = {"Dartmouth proposal": (2, -1, "left"), "Turing": (2, 0, "left"), "Simon": (2, 3.2, "left"), "Vinge": (-2, 2.5, "right"),
            ("Kurzweil", 1999): (2, -3, "left"), ("Kurzweil", 2005): (2, 2.4, "left"),
-           ("Grace et al. survey", 2016): (-2, 2.5, "right"), ("Grace et al. survey", 2023): (-1.5, -4, "right")}
+           ("Grace et al. survey", 2016): (-2, 2.5, "right"), ("Grace et al. survey", 2023): (-1.5, -5.5, "right")}
     for name, made, target, k, passed in pts:
         ahead = target - made
-        ax.plot([made], [ahead], marker="o", ms=8, color=c(k) if not passed else "white", mec=c(k), mew=1.8, zorder=4)
+        mk = {"agi": "o", "asi": "s", "sing": "D"}[k]
+        ax.plot([made], [ahead], marker=mk, ms={"agi": 8, "asi": 7.5, "sing": 7}[k], color=c(k) if not passed else "white", mec=c(k), mew=1.8, zorder=4)
         dx, dy, ha = off.get((name, made), off.get(name))
         ax.text(made + dx, ahead + dy, f"{name} ({made})", ha=ha, va="center", bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     ax.set_xlim(1945, 2030); ax.set_ylim(-3, 52)
@@ -32,28 +33,28 @@ def fig_2_1():
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="", ms=7, mfc="white", mec=INK, mew=1.5, label="date has passed"),
          Line2D([], [], marker="o", ls="", ms=7, color=INK, label="date still ahead"),
-         Line2D([], [], marker="s", ls="", ms=7, color=c("agi"), label="AGI"),
-         Line2D([], [], marker="s", ls="", ms=7, color=c("asi"), label="ASI"),
-         Line2D([], [], marker="s", ls="", ms=7, color=c("sing"), label="singularity")]
+         Line2D([], [], marker="o", ls="", ms=7, color=c("agi"), label="AGI"),
+         Line2D([], [], marker="s", ls="", ms=6.5, color=c("asi"), label="ASI"),
+         Line2D([], [], marker="D", ls="", ms=6, color=c("sing"), label="singularity")]
     fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), columnspacing=1.0, handletextpad=0.4)
     save(fig, OUT, "Fig_2_1_historical_predictions")
 
 def fig_2_2():
     H = 5.3; fig, ax = canvas(H)
-    cols = [("Ask the experts", "Surveys and\nindividual\npredictions",
+    cols = [("Ask the\nexperts", "Surveys and\nindividual\npredictions",
              "Experts' judgement\nreflects the field's\nunderstanding", "Answers shift\nwith the wording\nof the question"),
-            ("Extrapolate inputs", "Training compute,\ndata, investment",
+            ("Extrapolate\ninputs", "Training compute,\ndata, investment",
              "Capability follows\ninputs; a compute\nthreshold exists", "The threshold is\nunknown; trends\ncan bend"),
-            ("Extrapolate outputs", "Benchmarks; length\nof tasks agents\ncomplete",
+            ("Extrapolate\noutputs", "Benchmarks; length\nof tasks agents\ncomplete",
              "The measured trend\ncontinues to a\ngeneral level", "Benchmarks\nsaturate; narrow\ntasks mislead")]
     cw = 1.42; gap = (W - 0.04 - 3 * cw) / 2
     rows = [("Input", 0.80), ("Assumes", 0.80), ("Fails when", 0.80)]
-    top = H - 0.14
+    top = H - 0.04
     for j, (t, a, b, d) in enumerate(cols):
         x = 0.02 + j * (cw + gap)
-        box(ax, x, top - 0.42, cw, 0.42, t, k="agi", bold=True, lw=1.1)
-        badge(ax, x + 0.02, top - 0.02, str(j + 1), k="agi")
-        y = top - 0.42 - 0.14
+        box(ax, x, top - 0.52, cw, 0.52, t, k="agi", bold=True, lw=1.1)
+        badge(ax, x + 0.18, top - 0.26, str(j + 1), k="agi")
+        y = top - 0.52 - 0.12
         for (lab, h), txt, kk in zip(rows, (a, b, d), ("today", "today", "missing")):
             ax.text(x + 0.06, y - 0.02, lab, va="top", style="italic", color=GREY)
             box(ax, x, y - 0.22 - h, cw, h, txt, k=kk, ls="--" if kk == "missing" else "-")

@@ -58,11 +58,11 @@ def fig_7_3():
     for x in s[2:]:
         red = 1 - x["learned_logical_error"] / x["minimum_weight_logical_error"]
         ax.text(x["q"] + 0.002, x["learned_logical_error"] - 0.0015, f"{red * 100:.0f}% fewer", ha="left", va="top")
-    ax.set_xlabel("Probability of a correlated pair flip on each neighbouring pair")
-    ax.set_ylabel("Logical error rate"); ax.set_xticks(q); ax.set_ylim(0, 0.038); ax.set_xlim(-0.004, 0.098)
+    ax.set_xlabel("Probability of a correlated pair flip")
+    ax.set_ylabel("Logical error rate"); ax.set_xticks(q); ax.set_ylim(0, 0.038); ax.set_xlim(-0.004, 0.112)
     ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.17, 1.0), ncol=2, frameon=False, columnspacing=0.8, handlelength=1.8)
     save(fig, OUT, "Fig_7_3_learned_decoder")
 
 E7 = json.load(open("data/lab7_extensions_results.json"))
@@ -96,7 +96,7 @@ def fig_7_5():
     ax.set_xticks(x); ax.set_xticklabels(labels); ax.set_ylabel("Two-qubit gates after compilation"); ax.set_ylim(0, 125)
     ax.yaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=3, frameon=False)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.17, 1.0), ncol=3, frameon=False, columnspacing=0.8, handlelength=1.4)
     save(fig, OUT, "Fig_7_5_compilation_search")
 
 if __name__ == "__main__":

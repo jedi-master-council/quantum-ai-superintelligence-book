@@ -11,10 +11,10 @@ def book_map():
               ["Scorecard for claims", "Personal AGI forecast", "First hardware run", "Benchmarking method"]),
              ("Part II. Quantum machine intelligence", "quantum",
               ["Quantum neural networks", "Why quantum AI is hard", "AI building quantum computers"],
-              ["Trained quantum classifier", "Skill in spotting hype", "AI-for-quantum lab"]),
+              ["Quantum classifier", "Skill in spotting hype", "AI-for-quantum lab"]),
              ("Part III. Minds, brains and the singularity", "asi",
               ["A build roadmap to ASI", "Dating the singularity", "The quantum brain"],
-              ["Superintelligence roadmap", "Dated singularity model", "Brain-emulation timeline"]),
+              ["Roadmap to ASI", "Dated singularity model", "Brain-emulation timeline"]),
              ("Part IV. Living with quantum superintelligence", "secure",
               ["Securing and controlling", "Watchlist 2030 to 2050"],
               ["Threat model", "Post-quantum lab", "Personal watchlist"])]
@@ -97,10 +97,10 @@ def fig_1_1():
         arrow(ax, axx, y1, axx, y2)
         m = (y1 + y2) / 2; mids.append(m)
         ax.text(axx - 0.1, m, trans[i], ha="right", va="center", style="italic", color=GREY, linespacing=1.1)
-    claims = [("Claim A  Acceleration", "Quantum hardware speeds\nup AI enough to bring\nAGI forward\nTested in Chapters 4 to 8"),
-              ("Claim B  Necessity", "General intelligence\nneeds quantum effects\nor quantum hardware\nTested in Chapter 10"),
-              ("Claim C  Trigger", "Quantum-enabled AI\nstarts a self-improving\nrunaway\nTested in Chapters 7 and 9")]
-    cx, cw, ch = 2.50, 1.88, 1.28
+    claims = [("Claim A  Acceleration", "Quantum hardware\nspeeds up AI enough\nto bring AGI forward\nTested in\nChapters 4 to 8"),
+              ("Claim B  Necessity", "General intelligence\nneeds quantum effects\nor quantum hardware\nTested in\nChapter 10"),
+              ("Claim C  Trigger", "Quantum-enabled AI\ntriggers a runaway of\nself-improvement\nTested in\nChapters 7 and 9")]
+    cx, cw, ch = 2.50, 1.88, 1.30
     bx = 2.00
     targets = [(mids[0], axx + 0.04), (ys[1] + sh / 2, sx + sw), ((mids[1] + mids[2]) / 2, bx)]
     centres = [T - 0.85, T - 2.25, T - 3.65]
@@ -113,7 +113,7 @@ def fig_1_1():
     ax.plot([bx, bx], [mids[2], mids[1]], color=G, lw=1.4, zorder=3)
     for m in (mids[1], mids[2]):
         ax.plot([axx + 0.03, bx], [m, m], color=G, lw=1.4, zorder=3)
-    box(ax, 0.02, 0.0, W - 0.04, 0.44, "Evidence: complexity theory, hardware results, neuroscience, labs", k="today")
+    box(ax, 0.02, 0.0, W - 0.04, 0.44, "Evidence: complexity theory, hardware, neuroscience, labs", k="today")
     arrow(ax, 3.44, 0.44, 3.44, pb, color=GREY)
     save(fig, OUT, "Fig_1_1_quantum_superintelligence_hypothesis")
 
@@ -127,7 +127,7 @@ def fig_1_2():
           (2019, 3, "Tang"), (2025, 1, "Google\nQuantum AI")]
     years = sorted(set(e[0] for e in ev))
     rh = {y: (0.42 if any(e[0] == y and "\n" in e[2] for e in ev) else 0.27) for y in years}
-    adds = [("Runaway", "machines that\nredesign\nthemselves", "Claim C"),
+    adds = [("Runaway", "machines\nredesigning\nthemselves", "Claim C"),
             ("Power", "far more\ncomputing\nfor AI", "Claim A"),
             ("Mind", "thought may\nrequire\nquantum\nphysics", "Claim B"),
             ("Methods", "quantum\nlearning\nalgorithms", "Claim A")]
@@ -196,16 +196,16 @@ def fig_1_3():
         ax.axvline(x, color="#E1E5EA", lw=0.6, zorder=0)
     labs = []
     for i, (who, what, lo, hi, k) in enumerate(rows):
-        col = c(k)
+        col = c(k); mk = {"agi": "o", "asi": "s", "sing": "D"}[k]; ms_ = {"agi": 7.5, "asi": 7, "sing": 6.5}[k]
         labs.append(f"{who}\n{what}")
         if lo:
             ax.plot([lo, hi], [i, i], color=col, lw=3.2, solid_capstyle="butt", zorder=3)
             ax.plot([lo], [i], marker="|", ms=12, mew=2, color=col, zorder=3)
-            ax.plot([hi], [i], marker="o", ms=7, color=col, zorder=4)
+            ax.plot([hi], [i], marker=mk, ms=ms_, color=col, zorder=4)
             ax.text(lo, i + 0.30, str(lo), ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.6), zorder=5)
             ax.text(hi, i + 0.30, str(hi), ha="center" if hi < 2110 else "right", va="center", bbox=dict(fc="white", ec="none", pad=0.6), zorder=5)
         else:
-            ax.plot([hi], [i], marker="o", ms=7.5, color=col, zorder=4)
+            ax.plot([hi], [i], marker=mk, ms=ms_, color=col, zorder=4)
             if hi < 2026:
                 ax.text(2028, i, f"{hi}: date has passed", va="center", bbox=dict(fc="white", ec="none", pad=0.6), zorder=5)
             else:
@@ -217,12 +217,12 @@ def fig_1_3():
     # legend beneath
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    h1 = [Line2D([], [], marker="o", ls="", color=INK, ms=6, label="one forecaster's date"),
-          Line2D([], [], marker="|", ls="-", color=INK, ms=9, mew=2, lw=2.5, label="survey: 10% to 50% chance")]
-    h2 = [Patch(fc="#E9ECEF", label="years already passed"), Patch(fc=c("agi"), label="AGI (Stage 2)"),
-          Patch(fc=c("asi"), label="ASI (Stage 3)"), Patch(fc=c("sing"), label="singularity (Stage 4)")]
-    hh = [h1[0], h2[0], h1[1], h2[1], h2[2], h2[3]]
-    fig.legend(handles=[h1[0], h1[1], h2[0], h2[1], h2[2], h2[3]], loc="lower center", bbox_to_anchor=(0.5, 0.0),
+    hs = [Line2D([], [], marker="o", ls="", color=c("agi"), ms=7, label="AGI (Stage 2)"),
+          Line2D([], [], marker="|", ls="-", color=INK, ms=9, mew=2, lw=2.5, label="survey: 10% to 50% chance"),
+          Line2D([], [], marker="s", ls="", color=c("asi"), ms=6.5, label="ASI (Stage 3)"),
+          Patch(fc="#E9ECEF", label="years already passed"),
+          Line2D([], [], marker="D", ls="", color=c("sing"), ms=6, label="singularity (Stage 4)")]
+    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 0.0),
                frameon=False, ncol=2, handlelength=1.8, columnspacing=1.2)
     save(fig, OUT, "Fig_1_3_published_forecasts")
 
@@ -255,7 +255,7 @@ def fig_1_4():
 # ------------------------------------------------------------ Fig. 1.5 loop
 def fig_1_5():
     H = 5.55; fig, ax = canvas(H)
-    CW = 1.38; LX = 0.02; RX = W - 0.02 - CW
+    CW = 1.50; LX = 0.02; RX = W - 0.02 - CW
     HEADH = 0.40
     top = H - 0.02
     # column headers

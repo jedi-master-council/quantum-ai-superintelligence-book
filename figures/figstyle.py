@@ -1,6 +1,6 @@
 """Shared style for all book figures.
-Figures are drawn at printed size (4.5 in text width) with 11 pt Times-metric text,
-so figure text matches the body text. Colours follow the book's colour key:
+Figures are drawn at printed size (4.5 in text width) with 11 pt sans-serif text (Liberation Sans, metric-compatible with Arial),
+following Springer artwork guidance; 11 pt matches the body text size. Colours follow the book's colour key:
 each colour always stands for the same concept (see FrontMatter Fig. 2)."""
 import matplotlib
 matplotlib.use("Agg")
@@ -34,11 +34,11 @@ LABELS = {
 }
 GREY = KEY["today"][0]
 LW = 0.9
-plt.rcParams.update({"font.family": "Liberation Serif", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
+plt.rcParams.update({"font.family": "Liberation Sans", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
                      "axes.titlesize": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.labelsize": FS,
                      "legend.fontsize": FS, "text.color": INK, "axes.edgecolor": INK, "axes.linewidth": 0.8,
                      "xtick.color": INK, "ytick.color": INK, "xtick.major.width": 0.8, "ytick.major.width": 0.8,
-                     "mathtext.fontset": "stix", "lines.linewidth": 1.6})
+                     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic", "mathtext.bf": "Liberation Sans:bold", "mathtext.sf": "Liberation Sans", "lines.linewidth": 1.6, "hatch.linewidth": 0.6})
 
 def c(k): return KEY[k][0]
 def f(k): return KEY[k][1]
@@ -48,7 +48,51 @@ def canvas(h, w=W):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, w); ax.set_ylim(0, h); ax.axis("off")
     return fig, ax
 
+
+def check_layout(fig, name, log="/tmp/figcheck.log"):
+    """Report text that leaves the figure, overflows the box it sits in, or overlaps other text."""
+    from matplotlib.text import Text
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    fig.canvas.draw(); r = fig.canvas.get_renderer(); fb = fig.bbox
+    hidden = set()
+    for ax in fig.axes:
+        for axis, lim in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())):
+            lo, hi = min(lim), max(lim)
+            for tk in axis.get_major_ticks() + axis.get_minor_ticks():
+                if not (lo - 1e-9 * abs(hi - lo) <= tk.get_loc() <= hi + 1e-9 * abs(hi - lo)):
+                    hidden.update([id(tk.label1), id(tk.label2)])
+    texts = [t for t in fig.findobj(Text) if t.get_visible() and t.get_text().strip() and id(t) not in hidden]
+    boxes = [p for p in fig.findobj(FancyBboxPatch)] + [p for p in fig.findobj(Rectangle) if p.get_width() > 0 and p.get_height() > 0 and p.get_visible() and p.axes is not None and p.get_fill() and p not in (p.axes.patch,)]
+    out = []
+    ext = []
+    for t in texts:
+        try: e = t.get_window_extent(r)
+        except Exception: continue
+        if e.width < 1: continue
+        ext.append((t, e))
+        if e.x0 < fb.x0 - 1 or e.x1 > fb.x1 + 1 or e.y0 < fb.y0 - 1 or e.y1 > fb.y1 + 1:
+            out.append(f"{name}: CLIPPED '{t.get_text()[:40]}'")
+    for p in boxes:
+        try: pe = p.get_window_extent(r)
+        except Exception: continue
+        if pe.width < 15 or pe.height < 10: continue
+        for t, e in ext:
+            cx, cy = (e.x0 + e.x1) / 2, (e.y0 + e.y1) / 2
+            if pe.x0 < cx < pe.x1 and pe.y0 < cy < pe.y1 and len(t.get_text().strip()) > 2:
+                if e.x0 < pe.x0 + 3 or e.x1 > pe.x1 - 3 or e.y0 < pe.y0 - 0.5 or e.y1 > pe.y1 + 0.5:
+                    if e.width < pe.width * 3:
+                        out.append(f"{name}: OVERFLOW '{t.get_text()[:40]}'")
+    for i in range(len(ext)):
+        for j in range(i + 1, len(ext)):
+            a, b = ext[i][1], ext[j][1]
+            ov = min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
+            if ov[0] > 2 and ov[1] > 2:
+                out.append(f"{name}: OVERLAP '{ext[i][0].get_text()[:25]}' / '{ext[j][0].get_text()[:25]}'")
+    with open(log, "a") as fh:
+        for o in dict.fromkeys(out): fh.write(o + "\n")
+
 def save(fig, out, name):
+    check_layout(fig, name)
     for ext in ("pdf", "svg"):
         fig.savefig(f"{out}/{name}.{ext}")
     fig.savefig(f"{out}/{name}.png", dpi=600)
@@ -83,5 +127,6 @@ def arrow(ax, x1, y1, x2, y2, color=INK, ls="-", lw=1.1, rad=0.0, head=10):
                                  linestyle=ls, connectionstyle=f"arc3,rad={rad}", zorder=4, shrinkA=0, shrinkB=0))
 
 def badge(ax, x, y, s, k="today", r=0.11):
+    if len(str(s)) > 1: r = max(r, 0.135)
     ax.add_patch(Circle((x, y), r, fc=c(k), ec="white", lw=0.8, zorder=5))
     ax.text(x, y - 0.004, s, ha="center", va="center", color="white", fontweight="bold", zorder=6)

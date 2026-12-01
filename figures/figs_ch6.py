@@ -7,11 +7,11 @@ D = json.load(open("data/lab6_results.json"))
 
 def fig_6_1():
     rows = [("Loading data", "Classical data must\nbe written into\namplitudes; the cost\ncan cancel the gain", "Quantum data from\nsensors and\nsimulation;\nstructured inputs", "missing"),
-            ("Barren plateaus", "Gradients vanish\nexponentially as\nqubits are added", "Local costs, shallow\ncircuits, careful\ninitialisation", "today"),
-            ("Dequantisation", "Classical algorithms\nmatch the claimed\nspeed-up", "Tasks with proven\nseparations; quantum\ndata", "missing"),
-            ("Noise", "Errors accumulate\nwith circuit depth", "Error mitigation now;\nerror correction later", "today")]
+            ("Barren plateaus", "Gradients vanish\nexponentially as\nqubits are added", "Local costs,\nshallow circuits,\ncareful initialisation", "today"),
+            ("Dequantisation", "Classical algorithms\nmatch the claimed\nspeed-up", "Tasks with proven\nseparations;\nquantum data", "missing"),
+            ("Noise", "Errors accumulate\nwith circuit depth", "Error mitigation\nnow; error\ncorrection later", "today")]
     H = 5.75; fig, ax = canvas(H)
-    cx = [0.02, 1.30, 2.96]; cw = [1.16, 1.56, 1.52]
+    cx = [0.02, 1.40, 3.04]; cw = [1.26, 1.50, 1.44]
     top = H - 0.02
     for x, w, t in zip(cx, cw, ["Barrier", "Why it matters", "Research response"]):
         ax.text(x + 0.04, top, t, va="top", fontweight="bold")
@@ -55,7 +55,7 @@ def fig_6_3():
     for x, t, k in pts:
         ax.add_patch(Circle((x, y), 0.08, fc=c(k), ec="white", zorder=5))
         ax.text(x, y - 0.18, t, ha="center", va="top", linespacing=1.05)
-    box(ax, 1.30, 0.02, 1.90, 0.40, "useful advantage needs both", k="missing", ls="--")
+    box(ax, 1.10, 0.02, 2.30, 0.40, "useful advantage needs both", k="missing", ls="--")
     save(fig, OUT, "Fig_6_3_trainability_tradeoff")
 
 E = json.load(open("data/lab6_extensions_results.json"))
@@ -93,7 +93,7 @@ def fig_6_6():
     ax.plot(q, [z["raw"] for z in Z], "--s", color=c("quantum"), ms=4, lw=1.2, mfc="white", label="unmitigated")
     ax.plot(q, [z["folded5"] for z in Z], ls=(0, (1.5, 1.5)), marker="^", color=GREY, ms=4, lw=1.2, mfc="white", label="noise scaled by 5")
     ax.set_ylim(0.68, 1.02); ax.set_xticks(q); ax.set_xlabel("GHZ qubits"); ax.set_ylabel("Probability of a correct outcome"); _tidy(ax)
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.17, 1.0), ncol=2, frameon=False, columnspacing=0.8, handlelength=1.6)
     save(fig, OUT, "Fig_6_6_zne")
 
 if __name__ == "__main__":

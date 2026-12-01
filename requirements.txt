@@ -1,9 +1,12 @@
-# Versions with which every lab and figure script was last tested (26 November 2026)
+# Versions with which every lab and figure script was last tested (1 December 2026).
+# tools/check_labs.py checks that the labs still reproduce the book with these versions,
+# and a monthly workflow repeats the check with the newest versions (see LAB_HEALTH.md).
 qiskit==2.6.2
 qiskit-aer==0.18.4
 qiskit-ibm-runtime==0.52.1
 numpy==2.5.3
+scipy==1.18.1
 matplotlib==3.11.2
 scikit-learn==1.9.1
 cryptography==50.0.1      # ML-KEM and ML-DSA (Chapter 11); version 46 or later is required
-pillow
+pillow==12.3.0

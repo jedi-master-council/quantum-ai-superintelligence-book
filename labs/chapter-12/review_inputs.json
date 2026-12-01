@@ -1,0 +1,58 @@
+{
+ "review_date": "2026-12-01",
+ "note": "Every value below is the default of the lab named. Change a value only with a reason, and record the reason in 'reasons'.",
+ "agi_lab_2_1": {
+  "SURVEY_YEAR": 2023.0,
+  "Q10": 2027.0,
+  "Q50": 2047.0,
+  "GROWTH_OOM_PER_YEAR": [
+   0.55,
+   0.75
+  ],
+  "SLOWDOWN_YEAR": [
+   2028.0,
+   2035.0
+  ],
+  "SLOW_OOM_PER_YEAR": 0.25,
+  "REQUIRED_OOM_LOG10_MEDIAN": 4.0,
+  "REQUIRED_OOM_SD": 1.5,
+  "H0_MIN": 110.0,
+  "H0_YEAR": 2025.3,
+  "DOUBLING_MONTHS": [
+   4.0,
+   12.0
+  ],
+  "WEIGHTS": {
+   "survey": 0.3333333333333333,
+   "compute": 0.3333333333333333,
+   "horizon": 0.3333333333333333
+  }
+ },
+ "singularity_lab_9_1": {
+  "R_MEDIAN": 0.35,
+  "R_P90_RATIO": 2.5,
+  "ALPHA": [
+   0.6,
+   1.3
+  ],
+  "MAX_RATE": 3.0,
+  "THRESHOLD": 1000.0,
+  "FTQC_YEAR": [
+   2032.0,
+   2042.0
+  ]
+ },
+ "brain_lab_10_3": {
+  "start_year": 2025.0,
+  "start_synapses": 500000000.0,
+  "years_per_tenfold": [
+   3.0,
+   8.0
+  ],
+  "emulation_lag_years": [
+   2.0,
+   10.0
+  ]
+ },
+ "reasons": {}
+}

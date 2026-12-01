@@ -94,9 +94,9 @@ def fig_3_8():
     save(fig, OUT, "Fig_3_8_ghz_scaling")
 
 def fig_12_1():
-    cols = [("Quantum hardware", "quantum", ["Logical qubits sustained", "Logical error rates", "Error-corrected\nalgorithm demonstrations"]),
-            ("AI capability", "agi", ["Autonomous task length", "Expert benchmarks\nnot yet saturated", "AI-led research results"]),
-            ("Brains and bodies", "mind", ["Size of whole-brain\nsimulations", "Brain-computer\ninterface outcomes", "General-purpose robots"]),
+    cols = [("Quantum hardware", "quantum", ["Logical qubits\nsustained", "Logical error rates", "Error-corrected\nalgorithms shown"]),
+            ("AI capability", "agi", ["Autonomous\ntask length", "Expert benchmarks\nnot yet saturated", "AI-led research\nresults"]),
+            ("Brains and bodies", "mind", ["Size of whole-brain\nsimulations", "Brain-computer\ninterface outcomes", "General-purpose\nrobots"]),
             ("Resources and rules", "secure", ["Training compute\nand energy", "Investment in quantum\nand AI", "Governance and\nexport controls"])]
     cw, chh = 2.18, 2.55
     H = 2 * chh + 0.12; fig, ax = canvas(H)
@@ -110,8 +110,8 @@ def fig_12_1():
         for j, it in enumerate(items):
             by = y + chh - 0.38 - 0.10 - (j + 1) * 0.66 + 0.06
             box(ax, x + 0.10, by, cw - 0.20, 0.58, "", k=k, fill=False)
-            badge(ax, x + 0.26, by + 0.29, str(n), k=k, r=0.1); n += 1
-            ax.text(x + 0.44, by + 0.29, it, va="center", linespacing=1.05)
+            badge(ax, x + 0.27, by + 0.29, str(n), k=k, r=0.12 if n > 9 else 0.1); n += 1
+            ax.text(x + 0.48, by + 0.29, it, va="center", linespacing=1.05)
     save(fig, OUT, "Fig_12_1_watchlist")
 
 def fig_12_2():
@@ -120,7 +120,7 @@ def fig_12_2():
              ("Rerun the models", "", ["AGI forecast", "Singularity model", "Brain timeline"]),
              ("Revise the dated estimates", "Write down each new estimate and\nthe reason it changed", None),
              ("Set next year's thresholds", "Raise any threshold that has\nbeen crossed", None)]
-    bw, bh, g = 3.6, 0.80, 0.28
+    bw, bh, g = 3.75, 0.80, 0.28
     H = len(steps) * bh + (len(steps) - 1) * g + 0.04; fig, ax = canvas(H)
     y = H - 0.02; pos = []
     for i, (t, b, chips) in enumerate(steps):
@@ -128,7 +128,7 @@ def fig_12_2():
         box(ax, 0.02, y0, bw, bh, b, title=f"{i + 1}  {t}", k="today", align="left")
         if chips:
             ks = ["agi", "sing", "mind"]; cx = 0.10
-            widths = [1.02, 1.28, 1.12]
+            widths = [0.98, 1.32, 1.12]
             for ch, k, wdt in zip(chips, ks, widths):
                 ax.add_patch(FancyBboxPatch((cx, y0 + 0.10), wdt, 0.30, boxstyle="round,pad=0,rounding_size=0.03", fc=f(k), ec=c(k), lw=LW, zorder=3))
                 ax.text(cx + wdt / 2, y0 + 0.25, ch, ha="center", va="center", zorder=4)
@@ -137,11 +137,11 @@ def fig_12_2():
     for i in range(4):
         arrow(ax, 0.40, pos[i], 0.40, pos[i + 1] + bh)
     # return loop on the right
-    rx = bw + 0.32
+    rx = bw + 0.18
     ax.plot([0.02 + bw, rx], [pos[4] + bh / 2] * 2, color=INK, lw=1.1)
     ax.plot([rx, rx], [pos[4] + bh / 2, pos[0] + bh / 2], color=INK, lw=1.1)
     arrow(ax, rx, pos[0] + bh / 2, 0.02 + bw, pos[0] + bh / 2)
-    ax.text(rx + 0.08, (pos[0] + pos[4] + bh) / 2, "once a\nyear", ha="left", va="center", style="italic", color=GREY, linespacing=1.05)
+    ax.text(rx + 0.08, (pos[0] + pos[4] + bh) / 2, "every\nyear", ha="left", va="center", style="italic", color=GREY, linespacing=1.05)
     save(fig, OUT, "Fig_12_2_annual_review")
 
 E3 = json.load(open("data/lab3_extensions_results.json"))
@@ -181,7 +181,72 @@ def fig_3_10():
         a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
     save(fig, OUT, "Fig_3_10_calibration")
 
+def fig_12_3():
+    """Lab 12.1: how far each dated estimate moves under two hypothetical sets of new inputs."""
+    X = json.load(open("data/review_example_results.json"))["runs"]
+    rows = [("AGI", "AGI", "agi"), ("Transition, no quantum", "Transition,\nno quantum", "sing"),
+            ("Transition, quantum hypothesis", "Transition,\nquantum\nhypothesis", "sing"),
+            ("Human brain emulation", "Human brain\nemulation", "mind")]
+    runs = [("2026 defaults", "o", "-", 0.0), ("faster", "^", (0, (5, 2)), -0.24), ("slower", "v", (0, (1.2, 1.6)), 0.24)]
+    fig = plt.figure(figsize=(W, 4.3)); ax = fig.add_axes([0.30, 0.30, 0.66, 0.68])
+    for i, (key, lab, k) in enumerate(rows):
+        for name, mk, ls, dy in runs:
+            lo, med, hi = X[name][key]
+            ax.plot([lo, hi], [i + dy, i + dy], color=c(k), ls=ls, lw=1.6, solid_capstyle="butt")
+            ax.plot([med], [i + dy], marker=mk, ms=7, color=c(k), mfc="white" if name != "2026 defaults" else c(k), mew=1.4, zorder=4)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[1] for r in rows], linespacing=1.05)
+    ax.set_ylim(len(rows) - 0.5, -0.5); ax.set_xlim(2025, 2120); ax.set_xticks([2030, 2050, 2070, 2090, 2110])
+    ax.set_xlabel("Year (line: 10% to 90%; marker: median)")
+    ax.tick_params(axis="y", length=0)
+    ax.xaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], color=INK, marker=mk, ls=ls, lw=1.4, ms=6, mfc="white" if n != "2026 defaults" else INK, label=n if n == "2026 defaults" else "hypothetical, " + n)
+         for n, mk, ls, _ in runs]
+    fig.legend(handles=h, loc="lower left", ncol=1, frameon=False, bbox_to_anchor=(0.28, 0.0), handlelength=2.4)
+    save(fig, OUT, "Fig_12_3_review_example")
+
+
+def tidy(ax, grid="both"):
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    if grid:
+        ax.grid(True, axis=grid if grid != "both" else "both", color="#C5CBD2", lw=0.5, ls=(0, (1, 2)))
+    ax.set_axisbelow(True)
+
+def fig_3_11():
+    """Lab 3.5: spending a free allowance. (a) prediction against the stand-in for the day; (b) processor time by policy."""
+    P = json.load(open("data/lab3_planner_results.json")); st = P["settings"]
+    fig = plt.figure(figsize=(W, 5.6))
+    a1 = fig.add_axes([0.15, 0.50, 0.80, 0.42]); a2 = fig.add_axes([0.32, 0.10, 0.63, 0.24])
+    thr = st["threshold"]; keep = thr + st["margin"]
+    a1.plot([0, 1], [0, 1], color=GREY, lw=0.8, ls=(0, (1, 2)))
+    a1.axvline(keep, color=c("quantum"), lw=1.0, ls=(0, (4, 2)))
+    a1.axhline(thr, color=c("secure"), lw=1.0, ls=(0, (4, 2)))
+    for r in P["circuits"]:
+        k = r["p_predicted"] >= keep
+        a1.plot([r["p_predicted"]], [r["p_on_the_day"]], marker="o" if k else "x", ms=6 if k else 7, mew=1.6,
+                color=c("quantum") if k else c("secure"), mfc=c("quantum") if k else "none", ls="", zorder=3)
+    a1.text(keep + 0.015, 0.04, "keep", color=INK, ha="left", va="bottom")
+    a1.text(keep - 0.015, 0.04, "drop", color=INK, ha="right", va="bottom")
+    a1.text(0.02, thr + 0.015, "useful on the day", ha="left", va="bottom", color=INK)
+    a1.set_xlim(0, 1.02); a1.set_ylim(0, 1.02)
+    a1.set_xlabel("Success predicted from the noise model"); a1.set_ylabel("Success on the day (stand-in)")
+    fig.text(0.02, 0.945, "(a) Each point is one of the 21 circuits", ha="left", va="bottom")
+    tidy(a1, grid="both")
+    names = {"B0": "submit everything", "B1": "rule of thumb", "B2": "simulate first"}
+    for i, k in enumerate(("B0", "B1", "B2")):
+        q = P["policies"][k]; ov = st["overhead_s"] * q["jobs"]; sh = q["qpu_seconds"] - ov
+        a2.barh(i, ov, 0.55, color="white", ec=c("today"), hatch="////", lw=0.9)
+        a2.barh(i, sh, 0.55, left=ov, color=c("quantum"), ec=c("quantum"), lw=0.9)
+        a2.text(q["qpu_seconds"] + 1.0, i, f"{q['qpu_seconds']:.1f} s, {q['useful_results']} useful", va="center")
+    a2.set_yticks(range(3)); a2.set_yticklabels([names[k] for k in ("B0", "B1", "B2")]); a2.invert_yaxis()
+    a2.set_xlim(0, 95); a2.set_xlabel("Processor time (seconds)")
+    fig.text(0.02, 0.385, "(b) Time used: hatched, per-job overhead; solid, shots", ha="left", va="bottom")
+    tidy(a2, grid="x"); a2.tick_params(axis="y", length=0)
+    save(fig, OUT, "Fig_3_11_allowance_planner")
+
+
 if __name__ == "__main__":
-    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_3_9, fig_3_10, fig_12_1, fig_12_2):
+    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_3_9, fig_3_10, fig_3_11, fig_12_1, fig_12_2, fig_12_3):
         fn()
     print("done")

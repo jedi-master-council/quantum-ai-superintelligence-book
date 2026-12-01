@@ -19,7 +19,7 @@ def fig_9_1():
         I = np.exp(np.minimum(logI, np.log(1e6)))
         ax.semilogy(t, I, color=c("sing") if a > 1 else (c("asi") if a == 1 else c("agi")), ls=ls, lw=1.9, label=lab)
     ax.axhline(1000, color=GREY, lw=0.8, ls=":")
-    ax.text(0.5, 1300, "transition threshold: 1,000 × AGI", ha="left", va="bottom", color=GREY)
+    ax.text(29.5, 700, "transition threshold: 1,000 × AGI", ha="right", va="top", color=GREY, zorder=6, bbox=dict(fc="white", ec="none", pad=0.3))
     ax.set_xlim(0, 30); ax.set_ylim(0.8, 1e5)
     ax.set_xlabel("Years after AGI"); ax.set_ylabel("Capability (AGI = 1)")
     ax.minorticks_off(); ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
@@ -66,7 +66,7 @@ def fig_9_4():
     g = R["gap_by_alpha"]; labs = list(g.keys())
     vals = [g[k]["median_years_agi_to_transition"] for k in labs]
     fig = plt.figure(figsize=(W, 3.0)); ax = fig.add_axes([0.14, 0.20, 0.83, 0.74])
-    ax.bar(range(len(labs)), vals, 0.6, color=[f("asi"), f("asi"), f("sing"), f("sing")], ec=[c("asi"), c("asi"), c("sing"), c("sing")], lw=1.0)
+    ax.bar(range(len(labs)), vals, 0.6, color=[f("asi"), f("asi"), f("sing"), f("sing")], ec=[c("asi"), c("asi"), c("sing"), c("sing")], lw=1.0, hatch=[None, None, "////", "////"])
     for i, v in enumerate(vals):
         ax.text(i, v + 1, f"{v:.0f} years", ha="center", va="bottom")
     ax.set_xticks(range(len(labs))); ax.set_xticklabels([k.replace("-", " to ") for k in labs])
@@ -90,13 +90,13 @@ def fig_9_5():
     ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     for a in (ax, ax2): a.spines["top"].set_visible(False)
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    fig.legend(h1 + h2, l1 + l2, loc="upper left", bbox_to_anchor=(0.02, 1.0), ncol=2, frameon=False)
+    fig.legend(h1 + h2, l1 + l2, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2, frameon=False, columnspacing=0.8, handlelength=1.8)
     save(fig, OUT, "Fig_9_5_physical_cap")
 
 def fig_9_6():
     V = E9["value_of_information"]; yrs = V["years"]; Rr = V["results"]
     fig = plt.figure(figsize=(W, 4.2)); ax = fig.add_axes([0.14, 0.12, 0.83, 0.56])
-    ax.plot(yrs, Rr["prior"]["cdf"], color=GREY, lw=2.2, label="prior, before measurement")
+    ax.plot(yrs, Rr["prior"]["cdf"], color=GREY, lw=2.0, ls=(0, (6, 1.5, 1.5, 1.5)), label="prior, before measurement")
     for k, ls in (("measured 0.8", (0, (5, 2))), ("measured 1.0", "-"), ("measured 1.2", (0, (1.5, 1.5)))):
         ax.plot(yrs, Rr[k]["cdf"], color=c("sing"), ls=ls, lw=1.7, label="measured α = " + k.split()[-1])
     ax.axvline(2045, color=GREY, lw=0.7); ax.text(2046, 0.04, "2045", color=GREY)

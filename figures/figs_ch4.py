@@ -28,7 +28,7 @@ def fig_4_1():
         else:
             ax.set_yticklabels([])
         ax.text(m, a[m] + 0.04, f"{a[m] ** 2:.2f}", ha="center", va="bottom")
-    fig.text(0.55, 0.04, "Eight possible answers; the marked answer 101 in green. Number above the bar: probability of measuring it.",
+    fig.text(0.55, 0.04, "Eight possible answers; the marked answer 101 is the dark bar. Number above the bar: probability of measuring it.",
              ha="center", va="bottom", wrap=True)
     save(fig, OUT, "Fig_4_1_amplitude_amplification")
 
@@ -53,8 +53,8 @@ def fig_4_3():
     s = D["scaling"]; n = [r["n"] for r in s]
     fig = plt.figure(figsize=(W, 4.4)); ax = fig.add_axes([0.14, 0.30, 0.84, 0.54])
     ax.plot(n, [r["ideal"] for r in s], "o-", mfc="white", mec=c("today"), color=c("today"), mew=1.5, ms=7, label="ideal simulator")
-    ax.plot(n, [r["fez"] for r in s], "s-", color=c("quantum"), ms=6, lw=1.8, label="IBM Fez (Heron) noise")
-    ax.plot(n, [r["sherbrooke"] for r in s], "^--", color=c("quantum"), mfc="white", ms=7, lw=1.4, label="IBM Sherbrooke (Eagle) noise")
+    ax.plot(n, [r["fez"] for r in s], "s-", color=c("quantum"), ms=6, lw=1.8, label="Fez (Heron) noise")
+    ax.plot(n, [r["sherbrooke"] for r in s], "^--", color=c("quantum"), mfc="white", ms=7, lw=1.4, label="Sherbrooke (Eagle) noise")
     ax.plot(n, [r["random_guess"] for r in s], ":", color=INK, lw=1.2, label="random guess")
     for r in s[1:]:
         last = r["n"] == s[-1]["n"]
@@ -118,7 +118,57 @@ def fig_4_6():
     ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=1, frameon=False)
     save(fig, OUT, "Fig_4_6_ising_dynamics")
 
+def fig_4_7():
+    """Lab 4.5: the claim checker applied to six published results."""
+    import os
+    R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "claim_checker_results.json")))["results"]
+    short = {"kerenidis-prakash-2017": "Kerenidis and Prakash 2017", "arute-2019": "Arute et al. 2019", "kim-2023": "Kim et al. 2023",
+             "bausch-2024": "Bausch et al. 2024", "echoes-2025": "Google Quantum AI 2025", "lab-5-2026": "Labs 5.1 and 5.2"}
+    def outcome(v):
+        if v.startswith("Counts against"): return "against " + v.split("Claim ")[1].split()[0], "secure"
+        if v.startswith("Narrow"): return "narrow", "today"
+        if v.startswith("Evidence"): return "for " + v.split("Claim ")[1].split(";")[0].strip(), "quantum"
+        return "open", "missing"
+    n = len(R); rh = 0.36; top_h = 0.62; key_h = 0.40
+    H = top_h + n * rh + 0.10 + key_h; fig, ax = canvas(H)
+    lx = 0.02; cx0 = 2.00; cw = 0.205; vx = cx0 + 7 * cw + 0.08
+    top = H - 0.02
+    ax.text(lx, top - top_h + 0.06, "Result", va="bottom", fontweight="bold")
+    ax.text(cx0 + 3.5 * cw, top - 0.02, "Checklist item", ha="center", va="top", fontweight="bold")
+    for j in range(7):
+        ax.text(cx0 + (j + 0.5) * cw, top - top_h + 0.06, str(j + 1), ha="center", va="bottom", fontweight="bold")
+    ax.text(vx + 0.02, top - top_h + 0.06, "Outcome", va="bottom", fontweight="bold")
+    y = top - top_h
+    ax.plot([lx, W - 0.02], [y, y], color=INK, lw=0.9)
+    for i, r in enumerate(R):
+        ym = y - rh / 2
+        if i % 2 == 0:
+            ax.add_patch(Rectangle((lx, y - rh), W - 0.04, rh, fc="#F3F5F7", ec="none", zorder=0))
+        ax.text(lx + 0.04, ym, short[r["id"]], va="center")
+        for j in range(7):
+            v = r["items"][str(j + 1)]; xx = cx0 + (j + 0.5) * cw
+            if v == "yes": ax.add_patch(Circle((xx, ym), 0.058, fc=INK, ec=INK, zorder=3))
+            elif v == "no": ax.plot([xx], [ym], marker="x", ms=6.5, mew=1.8, color=c("secure"), zorder=3)
+            elif v == "?": ax.text(xx, ym, "?", ha="center", va="center", color=GREY, fontweight="bold")
+            else: ax.plot([xx - 0.06, xx + 0.06], [ym, ym], color=GREY, lw=1.2)
+        lab, k = outcome(r["verdict"])
+        ax.add_patch(FancyBboxPatch((vx, ym - 0.12), W - 0.04 - vx, 0.24, boxstyle="round,pad=0,rounding_size=0.03",
+                                    fc=f(k), ec=c(k), lw=LW, ls="--" if k == "missing" else "-", zorder=2))
+        ax.text(vx + (W - 0.04 - vx) / 2, ym, lab, ha="center", va="center", zorder=3)
+        y -= rh
+    ax.plot([lx, W - 0.02], [y, y], color=INK, lw=0.9)
+    for j in range(8):
+        ax.plot([cx0 + j * cw] * 2, [y, top - top_h], color="#C5CBD2", lw=0.5, zorder=1)
+    ky = y - 0.22
+    ax.add_patch(Circle((lx + 0.10, ky), 0.058, fc=INK, ec=INK)); ax.text(lx + 0.24, ky, "yes", va="center")
+    ax.plot([lx + 0.78], [ky], marker="x", ms=6.5, mew=1.8, color=c("secure")); ax.text(lx + 0.92, ky, "no", va="center")
+    ax.text(lx + 1.42, ky, "?", ha="center", va="center", color=GREY, fontweight="bold"); ax.text(lx + 1.56, ky, "not yet checked", va="center")
+    ax.plot([lx + 3.00, lx + 3.12], [ky, ky], color=GREY, lw=1.2); ax.text(lx + 3.24, ky, "does not apply", va="center")
+    save(fig, OUT, "Fig_4_7_claim_checker")
+
+
 if __name__ == "__main__":
     for fn in (fig_4_1, fig_4_2, fig_4_3, fig_4_4, fig_4_5, fig_4_6):
         fn()
     print("done")
+    fig_4_7()

@@ -1,0 +1,112 @@
+{
+ "changes": {
+  "faster": {
+   "agi_lab_2_1": {
+    "DOUBLING_MONTHS": [
+     4.0,
+     6.0
+    ]
+   },
+   "singularity_lab_9_1": {
+    "FTQC_YEAR": [
+     2030.0,
+     2036.0
+    ]
+   },
+   "brain_lab_10_3": {
+    "years_per_tenfold": [
+     3.0,
+     5.0
+    ]
+   }
+  },
+  "slower": {
+   "agi_lab_2_1": {
+    "DOUBLING_MONTHS": [
+     8.0,
+     12.0
+    ]
+   },
+   "singularity_lab_9_1": {
+    "FTQC_YEAR": [
+     2038.0,
+     2048.0
+    ]
+   },
+   "brain_lab_10_3": {
+    "years_per_tenfold": [
+     6.0,
+     8.0
+    ]
+   }
+  }
+ },
+ "runs": {
+  "2026 defaults": {
+   "AGI": [
+    2027.9,
+    2031.6,
+    2073.2
+   ],
+   "Transition, no quantum": [
+    2038.0,
+    2058.4,
+    2112.8
+   ],
+   "Transition, quantum hypothesis": [
+    2037.1,
+    2050.1,
+    2094.9
+   ],
+   "Human brain emulation": [
+    2051.1,
+    2062.9,
+    2075.0
+   ]
+  },
+  "faster": {
+   "AGI": [
+    2027.4,
+    2030.2,
+    2073.2
+   ],
+   "Transition, no quantum": [
+    2037.1,
+    2057.9,
+    2112.6
+   ],
+   "Transition, quantum hypothesis": [
+    2035.3,
+    2048.2,
+    2094.0
+   ],
+   "Human brain emulation": [
+    2048.6,
+    2054.2,
+    2060.0
+   ]
+  },
+  "slower": {
+   "AGI": [
+    2028.7,
+    2032.3,
+    2073.2
+   ],
+   "Transition, no quantum": [
+    2038.6,
+    2058.8,
+    2113.0
+   ],
+   "Transition, quantum hypothesis": [
+    2038.9,
+    2052.7,
+    2096.4
+   ],
+   "Human brain emulation": [
+    2065.6,
+    2071.5,
+    2077.8
+   ]
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "today": "2026-12-01",
+ "results": [
+  {
+   "id": "kerenidis-prakash-2017",
+   "label": "Quantum recommendation systems (Kerenidis and Prakash 2017)",
+   "claim": "A",
+   "date": "2017",
+   "items": {
+    "1": "yes",
+    "2": "no",
+    "3": "no",
+    "4": "yes",
+    "5": "n/a",
+    "6": "n/a",
+    "7": "yes"
+   },
+   "verdict": "Counts against Claim A for this task",
+   "deciding_question": "Q2",
+   "missing": [],
+   "source": "Kerenidis and Prakash 2017; Tang 2019",
+   "classical_match": {
+    "date": "2019",
+    "source": "Tang 2019"
+   }
+  },
+  {
+   "id": "arute-2019",
+   "label": "Random-circuit sampling, 53 qubits (Arute et al. 2019)",
+   "claim": "A",
+   "date": "2019",
+   "items": {
+    "1": "no",
+    "2": "yes",
+    "3": "?",
+    "4": "?",
+    "5": "?",
+    "6": "?",
+    "7": "no"
+   },
+   "verdict": "Narrow result; does not move Claim A; classical match published 2022",
+   "deciding_question": "Q4",
+   "missing": [
+    "all costs counted",
+    "advantage grows with size",
+    "error bars and repetitions",
+    "reproduced independently"
+   ],
+   "source": "Arute et al. 2019; Pan et al. 2022",
+   "classical_match": {
+    "date": "2022",
+    "source": "Pan et al. 2022"
+   }
+  },
+  {
+   "id": "kim-2023",
+   "label": "Kicked Ising dynamics, 127 qubits (Kim et al. 2023)",
+   "claim": "A",
+   "date": "2023",
+   "items": {
+    "1": "yes",
+    "2": "yes",
+    "3": "?",
+    "4": "?",
+    "5": "?",
+    "6": "?",
+    "7": "no"
+   },
+   "verdict": "Narrow result; does not move Claim A; classical match published 2024",
+   "deciding_question": "Q4",
+   "missing": [
+    "all costs counted",
+    "advantage grows with size",
+    "error bars and repetitions",
+    "reproduced independently"
+   ],
+   "source": "Kim et al. 2023; Begusic and Chan 2024; Tindall et al. 2024",
+   "classical_match": {
+    "date": "2024",
+    "source": "Begusic and Chan 2024; Tindall et al. 2024"
+   }
+  },
+  {
+   "id": "bausch-2024",
+   "label": "Neural-network decoder on processor data (Bausch et al. 2024)",
+   "claim": "C",
+   "date": "2024",
+   "items": {
+    "1": "yes",
+    "2": "yes",
+    "3": "yes",
+    "4": "?",
+    "5": "?",
+    "6": "?",
+    "7": "yes"
+   },
+   "verdict": "Evidence for Claim C; robustness not yet shown",
+   "deciding_question": "all four",
+   "missing": [
+    "advantage grows with size",
+    "error bars and repetitions",
+    "reproduced independently"
+   ],
+   "source": "Bausch et al. 2024",
+   "classical_match": null
+  },
+  {
+   "id": "echoes-2025",
+   "label": "Quantum Echoes, verifiable OTOC (Google Quantum AI 2025)",
+   "claim": "A",
+   "date": "2025",
+   "items": {
+    "1": "yes",
+    "2": "?",
+    "3": "?",
+    "4": "?",
+    "5": "?",
+    "6": "?",
+    "7": "no"
+   },
+   "verdict": "Narrow result; does not move Claim A",
+   "deciding_question": "Q4",
+   "missing": [
+    "best classical baseline",
+    "all costs counted",
+    "advantage grows with size",
+    "error bars and repetitions",
+    "reproduced independently"
+   ],
+   "source": "Google Quantum AI and Collaborators 2025",
+   "classical_match": null
+  },
+  {
+   "id": "lab-5-2026",
+   "label": "This book's quantum classifier (Labs 5.1 and 5.2)",
+   "claim": "A",
+   "date": "2026",
+   "items": {
+    "1": "yes",
+    "2": "yes",
+    "3": "yes",
+    "4": "no",
+    "5": "yes",
+    "6": "?",
+    "7": "no"
+   },
+   "verdict": "Narrow result; does not move Claim A",
+   "deciding_question": "Q4",
+   "missing": [
+    "reproduced independently"
+   ],
+   "source": "Chapter 5",
+   "classical_match": null
+  }
+ ]
+}

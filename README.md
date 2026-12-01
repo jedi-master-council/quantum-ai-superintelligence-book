@@ -9,8 +9,8 @@ The repository holds the code for the labs, the scripts that draw every original
 | Folder | What it holds |
 |---|---|
 | `labs/chapter-02/` | Lab 2.1: a personal AGI forecast combining a survey fit, a compute-threshold model and a task-horizon model |
-| `labs/chapter-03/` | Lab 3.1 (an entangled pair, ideal and noisy) and Lab 3.2 (how noise grows with the circuit) |
-| `labs/chapter-04/` | Grover's search on 2 to 5 qubits, ideal and under the IBM Fez and Sherbrooke noise models |
+| `labs/chapter-03/` | Lab 3.1 (an entangled pair, ideal and noisy), Lab 3.2 (how noise grows with the circuit), Labs 3.3 and 3.4 (a CHSH test and the processor's calibration data) and Lab 3.5 (planning a month of experiments within a free allowance) |
+| `labs/chapter-04/` | Grover's search on 2 to 5 qubits, ideal and under the IBM Fez and Sherbrooke noise models; Shor's algorithm for 15 and a simulated quantum magnet; Lab 4.5, a claim checker that keeps a dated evidence log (`claims.json` holds the worked examples) |
 | `labs/chapter-05/` | A small quantum neural network and a quantum kernel against classical baselines |
 | `labs/chapter-06/` | Barren plateaus: gradient variance against qubit number and circuit depth |
 | `labs/chapter-07/` | AI for quantum computing: learned error correction of results and a learned decoder |
@@ -18,6 +18,8 @@ The repository holds the code for the labs, the scripts that draw every original
 | `labs/chapter-09/` | Dating a singularity-type transition (imports the Chapter 2 forecast) |
 | `labs/chapter-10/` | A spiking network in NumPy, a quantum neuron under noise, and a brain-emulation timeline |
 | `labs/chapter-11/` | Protecting a model file with hybrid post-quantum cryptography, and Mosca's inequality for AI assets |
+| `labs/chapter-12/` | Lab 12.1: the annual review in one command, with the indicator template and the inputs of Table 12.2 |
+| `tools/check_labs.py` | The lab health check: runs every lab and compares its headline numbers with the book |
 | `figures/` | Scripts that draw the book's original figures at printed size, and the shared style with the book's colour key |
 | `figures/data/` | Data used by the figures, produced by the labs |
 
@@ -44,7 +46,7 @@ python figs_ch3_12.py out
 for n in 4 5 6 7 8 9 10 11; do python figs_ch$n.py out; done
 ```
 
-Each figure is written as PDF, SVG, PNG and TIFF. The figures use the Liberation Serif typeface at 11 pt, which has the same letter widths as the Times New Roman used in the book's text; install it (it is free) to reproduce the figures exactly.
+Each figure is written as PDF, SVG, PNG and TIFF. The figures use the Liberation Sans typeface at 11 pt, which has the same letter widths as Arial, following Springer's artwork guidance; install it (it is free) to reproduce the figures exactly. Every figure can be read in black and white: where colour separates data series, marker shape, line style or hatching separates them too.
 
 ## Colour key
 
@@ -58,7 +60,11 @@ Every figure uses the same colours for the same ideas: grey for today's AI and c
 | qiskit-aer | 0.18.4 |
 | qiskit-ibm-runtime | 0.52.1 |
 
-Last tested on 26 November 2026. With these versions and the fixed seeds in the code, the labs reproduce the results printed in the book exactly.
+The full list is pinned in `requirements.txt`. With these versions and the fixed seeds in the code, the labs reproduce the results printed in the book exactly.
+
+## Lab health
+
+`python tools/check_labs.py --tier full` runs every lab and compares its headline numbers with the book, writing `LAB_HEALTH.md`. A workflow repeats the check every month, once with the pinned versions and once with the newest release of every package, so that a change in Qiskit or another library that breaks a lab is noticed and fixed here. `LAB_HEALTH.md` records the latest result. If a lab is marked *changed* or *fail*, its notes say what differs from the book.
 
 ## Licence
 

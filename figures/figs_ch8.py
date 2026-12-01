@@ -39,10 +39,10 @@ def fig_8_2():
     M = np.array([[1, 2, 1, 2], [1, 1, 1, 1], [0, 1, 2, 2], [1, 1, 1, 1], [2, 1, 1, 2], [0, 0, 2, 1], [1, 1, 1, 1]])
     qrel = [False, False, True, True, False, False, False]
     H = 3.9; fig, ax = canvas(H)
-    x0 = 1.72; cw = 0.52; top = H - 0.42; rh = 0.44
+    x0 = 1.66; cw = 0.50; top = H - 0.42; rh = 0.44
     for j, m in enumerate(ms):
         ax.text(x0 + j * cw + cw / 2, H - 0.08, m, ha="center", va="top", fontweight="bold")
-    ax.text(x0 + 4 * cw + 0.38, H - 0.08, "Quantum\nrelief", ha="center", va="top", fontweight="bold", linespacing=1.0)
+    ax.text(x0 + 4 * cw + 0.40, H - 0.08, "Quantum\nrelief", ha="center", va="top", fontweight="bold", linespacing=1.0)
     for i, cname in enumerate(cons):
         y = top - i * rh
         ax.text(0.04, y - rh / 2, cname, va="center")
@@ -65,7 +65,7 @@ def fig_8_2():
 def fig_8_3():
     names = list(R["classical"].keys()); n = len(names)
     cols = ["today", "today", "agi", "asi"]
-    fig = plt.figure(figsize=(W, 3.6)); ax = fig.add_axes([0.03, 0.15, 0.94, 0.83])
+    fig = plt.figure(figsize=(W, 3.6)); ax = fig.add_axes([0.05, 0.15, 0.90, 0.83])
     ax.set_ylim(-0.6, n - 0.3); ax.invert_yaxis(); ax.set_xlim(2025, 2060)
     for i, (nm, k) in enumerate(zip(names, cols)):
         a = R["classical"][nm]; b = R["quantum"][nm]
@@ -91,7 +91,7 @@ def fig_8_4():
     for yi, r, q in zip(y, S, quantum):
         for v in (r["low"], r["high"]):
             if abs(v) < 1e-9: continue
-            ax.barh(yi, v, 0.55, color=f("quantum") if q else f("asi"), ec=c("quantum") if q else c("asi"), lw=1.0)
+            ax.barh(yi, v, 0.55, color=f("quantum") if q else f("asi"), ec=c("quantum") if q else c("asi"), lw=1.0, hatch="////" if q else None)
             ax.text(v + (0.12 if v > 0 else -0.12), yi, f"{v:+.1f}", va="center", ha="left" if v > 0 else "right", fontsize=FS)
     ax.axvline(0, color=INK, lw=0.8)
     ax.set_yticks(y); ax.set_yticklabels(labels); ax.tick_params(axis="y", length=0)
@@ -104,7 +104,7 @@ def fig_8_5():
     Eg = E8["energy"]; e = np.array(Eg["efficiency"])
     fig = plt.figure(figsize=(W, 4.3)); ax = fig.add_axes([0.15, 0.12, 0.80, 0.58])
     band = ax.axhspan(1e9, 5e9, color=f("asi"), zorder=0)
-    sty = {"2e+26": ":", "2e+27": (0, (1.5, 1.5)), "2e+28": "--", "2e+29": "-"}
+    sty = {"2e+26": ":", "2e+27": "-.", "2e+28": "--", "2e+29": "-"}
     names = {"2e+26": "$2\\times10^{26}$", "2e+27": "$2\\times10^{27}$", "2e+28": "$2\\times10^{28}$", "2e+29": "$2\\times10^{29}$"}
     for k, ls in sty.items():
         ax.loglog(e, Eg["power_w"][k], ls=ls, color=c("today"), lw=1.6, label=names[k] + " operations")

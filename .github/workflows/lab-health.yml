@@ -1,0 +1,44 @@
+name: lab health
+
+# Runs the labs and compares their headline numbers with the book.
+#   pinned: the versions in requirements.txt; this should always pass.
+#   latest: the newest release of every package; a failure here is early warning
+#           that a library or platform change has broken a lab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 3 * *"     # 04:17 UTC on the 3rd of every month
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        versions: [pinned, latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install packages
+        run: |
+          if [ "${{ matrix.versions }}" = "pinned" ]; then
+            pip install -r requirements.txt
+          else
+            pip install --upgrade qiskit qiskit-aer qiskit-ibm-runtime numpy scipy matplotlib scikit-learn cryptography pillow
+          fi
+      - name: Run the labs
+        run: |
+          TIER=fast
+          if [ "${{ github.event_name }}" != "push" ]; then TIER=full; fi
+          python tools/check_labs.py --tier $TIER --out LAB_HEALTH_${{ matrix.versions }}.md
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-health-${{ matrix.versions }}
+          path: LAB_HEALTH_${{ matrix.versions }}.md

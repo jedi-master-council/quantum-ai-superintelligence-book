@@ -30,13 +30,13 @@ def fig_11_1():
     arrow(ax, 2.05, 3.60, 2.45, 4.30, color=INK); lbl(ax, 2.25, 3.98, "TLS", ha="center")
     arrow(ax, 3.41, 4.10, 3.41, 3.70, color=c("secure"), ls="--")
     arrow(ax, 1.08, 4.25, 1.08, 3.88, color=INK)
-    arrow(ax, 1.08, 3.08, 1.08, 2.25, color=INK); lbl(ax, 1.14, 2.82, "release")
+    arrow(ax, 1.75, 3.08, 1.75, 2.25, color=INK); lbl(ax, 1.81, 2.82, "release")
     arrow(ax, 2.05, 1.65, 2.45, 1.65, color=INK)
-    box(ax, 2.45, 0.05, 1.93, 0.72, "records traffic today to\ndecrypt with a future CRQC", k="secure", align="left")
-    box(ax, 0.12, 0.05, 1.93, 0.72, "steals or alters weights\nand quantum jobs", k="secure", align="left")
-    badge(ax, 4.30, 0.70, "1", k="secure"); badge(ax, 1.95, 0.70, "2", k="secure")
-    arrow(ax, 3.41, 0.77, 3.41, 1.05, color=c("secure"), ls="--")
-    arrow(ax, 1.08, 0.77, 1.08, 1.05, color=c("secure"), ls="--")
+    box(ax, 2.45, 0.05, 1.93, 0.80, "records traffic today;\ndecrypts it with a\nfuture CRQC", k="secure", align="left")
+    box(ax, 0.12, 0.05, 1.93, 0.80, "steals or alters\nweights and\nquantum jobs", k="secure", align="left")
+    badge(ax, 4.30, 0.77, "1", k="secure"); badge(ax, 1.95, 0.77, "2", k="secure")
+    arrow(ax, 3.41, 0.85, 3.41, 1.05, color=c("secure"), ls="--")
+    arrow(ax, 1.08, 0.85, 1.08, 1.05, color=c("secure"), ls="--")
     save(fig, OUT, "Fig_11_1_threat_model")
 
 def fig_11_2():
@@ -45,7 +45,7 @@ def fig_11_2():
     box(ax, 1.57, 3.45, 1.35, 0.80, "X25519", title="Classical KEM", k="today", align="left")
     box(ax, 3.12, 3.45, 1.36, 0.80, "ML-KEM-768", title="Post-quantum", k="secure", align="left")
     box(ax, 2.10, 2.15, 1.85, 0.75, "combine two secrets\ninto one AES key", title="HKDF-SHA256", k="secure", align="left")
-    box(ax, 0.02, 0.95, 1.95, 0.85, "encrypt and\nauthenticate", title="AES-256-GCM", k="secure", align="left")
+    box(ax, 0.02, 0.95, 1.62, 0.85, "encrypt and\nauthenticate", title="AES-256-GCM", k="secure", align="left")
     box(ax, 2.40, 0.95, 2.08, 0.85, "file, size, SHA-256,\nalgorithms", title="Manifest", k="today", align="left")
     box(ax, 2.40, 0.02, 2.08, 0.70, "Ed25519 + ML-DSA-65", title=None, k="secure")
     for xs in (2.24, 3.80):
@@ -53,7 +53,7 @@ def fig_11_2():
     lbl(ax, 2.30, 3.15, "secret 1"); lbl(ax, 3.62, 3.15, "secret 2")
     arrow(ax, 0.70, 3.45, 0.70, 1.80); lbl(ax, 0.76, 2.60, "plaintext")
     arrow(ax, 2.10, 2.52, 1.40, 1.80, color=c("secure")); lbl(ax, 1.68, 2.24, "key", ha="right")
-    arrow(ax, 2.40, 1.38, 1.97, 1.38, color=INK); lbl(ax, 2.19, 1.55, "bound in", ha="center")
+    arrow(ax, 2.40, 1.30, 1.64, 1.30, color=INK); lbl(ax, 2.02, 1.48, "bound in", ha="center")
     arrow(ax, 3.44, 0.95, 3.44, 0.72, color=c("secure")); lbl(ax, 3.50, 0.84, "signed by")
     save(fig, OUT, "Fig_11_2_hybrid_envelope")
 
