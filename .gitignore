@@ -4,3 +4,5 @@ __pycache__/
 figures/out/
 labs/**/lab*_results.json
 .ipynb_checkpoints/
+hardware_results.json
+hardware_results.md

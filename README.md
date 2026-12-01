@@ -20,6 +20,7 @@ The repository holds the code for the labs, the scripts that draw every original
 | `labs/chapter-11/` | Protecting a model file with hybrid post-quantum cryptography, and Mosca's inequality for AI assets |
 | `labs/chapter-12/` | Lab 12.1: the annual review in one command, with the indicator template and the inputs of Table 12.2 |
 | `tools/check_labs.py` | The lab health check: runs every lab and compares its headline numbers with the book |
+| `tools/run_hardware.py` | Runs the hardware versions of Labs 3.1, 4.1, 5.1, 7.1 and 10.2 on one IBM processor as a single batched job, after estimating the processor time with the model of Lab 3.5; `--backend fake` rehearses the whole run on the IBM Fez noise model without an account |
 | `figures/` | Scripts that draw the book's original figures at printed size, and the shared style with the book's colour key |
 | `figures/data/` | Data used by the figures, produced by the labs |
 
