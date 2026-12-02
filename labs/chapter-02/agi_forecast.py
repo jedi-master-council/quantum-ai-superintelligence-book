@@ -2,7 +2,7 @@
 
 Every assumption is a named parameter at the top of the file. Change them and rerun.
 Method 1  Expert survey: a log-normal fitted to the two quantiles reported by
-          Grace et al. (2024) for 'high-level machine intelligence' (10% by 2027, 50% by 2047;
+          Grace et al. (2025) for 'high-level machine intelligence' (10% by 2027, 50% by 2047;
           survey fielded in 2023).
 Method 2  Compute threshold: training compute grows by a fixed factor each year until a
           slowdown year; AGI arrives when compute has grown by a required number of orders of

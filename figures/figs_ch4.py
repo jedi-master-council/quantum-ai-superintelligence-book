@@ -74,8 +74,9 @@ def fig_4_3():
 def fig_4_4():
     rows = [(2019, "Random-circuit sampling,\n53 qubits (Google)", 2022, "Same samples in about\n15 h on 512 GPUs"),
             (2023, "Kicked Ising dynamics,\n127 qubits (IBM)", 2023, "Tensor-network and\nPauli simulations, faster"),
-            (2025, "Quantum Echoes,\nverifiable OTOC (Google)", None, "No classical match\npublished at writing")]
-    H = 3.9; fig, ax = canvas(H)
+            (2025, "Quantum Echoes,\nverifiable OTOC (Google)", None, "No classical match\npublished at writing"),
+            (2026, "Sampling a 70-qubit\ncircuit (IBM), preprint", 2026, "All amplitudes in 37 min\non 256 GPUs, preprint")]
+    H = 5.04; fig, ax = canvas(H)
     ax.text(0.02, H - 0.05, "Quantum claim", va="top", fontweight="bold")
     ax.text(2.50, H - 0.05, "Classical response", va="top", fontweight="bold")
     y = H - 0.40

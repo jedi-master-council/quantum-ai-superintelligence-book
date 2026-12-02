@@ -34,7 +34,7 @@ def fit_tables(md: str) -> str:
             n = len(rows[0])
             req, want = [], []
             for c in range(n):
-                cells = [re.sub(r"[*`\\]|\^|~", "", r[c]) if c < len(r) else ""
+                cells = [re.sub(r"[*`\\]|\^|~", "", re.sub(r"\{\.mark\}|[\[\]]", "", r[c])) if c < len(r) else ""
                          for r in rows]
                 lw = max((len(w) for x in cells for w in x.split()), default=3)
                 req.append((lw * CHAR_TWIPS + PAD_TWIPS) / TEXT_TWIPS * 100)

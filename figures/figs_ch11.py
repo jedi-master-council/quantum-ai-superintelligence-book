@@ -15,7 +15,7 @@ def lbl(ax, x, y, s, ha="left"):
     ax.text(x, y, s, ha=ha, va="center", fontsize=FS, zorder=6, bbox=dict(fc="white", ec="none", pad=0.4))
 
 def fig_11_1():
-    H = 5.6; fig, ax = canvas(H)
+    H = 6.55; fig, ax = canvas(H)
     panel(ax, 0.02, 2.95, 2.13, 2.60, "Developer domain", k="today")
     panel(ax, 2.35, 2.95, 2.13, 2.60, "Quantum cloud provider", k="quantum")
     panel(ax, 0.02, 0.95, 4.46, 1.75, "Deployment domain", k="today")
@@ -33,10 +33,11 @@ def fig_11_1():
     arrow(ax, 1.75, 3.08, 1.75, 2.25, color=INK); lbl(ax, 1.81, 2.82, "release")
     arrow(ax, 2.05, 1.65, 2.45, 1.65, color=INK)
     box(ax, 2.45, 0.05, 1.93, 0.80, "records traffic today;\ndecrypts it with a\nfuture CRQC", k="secure", align="left")
-    box(ax, 0.12, 0.05, 1.93, 0.80, "steals or alters\nweights and\nquantum jobs", k="secure", align="left")
-    badge(ax, 4.30, 0.77, "1", k="secure"); badge(ax, 1.95, 0.77, "2", k="secure")
+    # threat 2 acts on the developer's assets, so it sits above the developer domain
+    box(ax, 0.12, 5.78, 1.93, 0.70, "steals or alters weights\nand quantum jobs", k="secure", align="left")
+    badge(ax, 4.30, 0.77, "1", k="secure"); badge(ax, 1.95, 6.40, "2", k="secure")
     arrow(ax, 3.41, 0.85, 3.41, 1.05, color=c("secure"), ls="--")
-    arrow(ax, 1.08, 0.85, 1.08, 1.05, color=c("secure"), ls="--")
+    arrow(ax, 1.75, 5.78, 1.75, 5.07, color=c("secure"), ls="--")
     save(fig, OUT, "Fig_11_1_threat_model")
 
 def fig_11_2():
