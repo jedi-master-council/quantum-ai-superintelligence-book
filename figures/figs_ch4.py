@@ -58,8 +58,11 @@ def fig_4_3():
     ax.plot(n, [r["random_guess"] for r in s], ":", color=INK, lw=1.2, label="random guess")
     for r in s[1:]:
         last = r["n"] == s[-1]["n"]
-        ax.text(r["n"] + (-0.1 if last else 0.08), r["fez"] + 0.03, f"{r['fez']:.2f}", ha="right" if last else "left", bbox=dict(fc="white", ec="none", pad=0.4))
-    ax.set_xticks(n); ax.set_ylim(0, 1.08)
+        if last:
+            ax.text(r["n"] + 0.09, r["fez"], f"{r['fez']:.2f}", ha="left", va="center", bbox=dict(fc="white", ec="none", pad=0.4))
+        else:
+            ax.text(r["n"] + 0.08, r["fez"] + 0.03, f"{r['fez']:.2f}", ha="left", bbox=dict(fc="white", ec="none", pad=0.4))
+    ax.set_xticks(n); ax.set_ylim(0, 1.08); ax.set_xlim(n[0] - 0.2, n[-1] + 0.45)
     ax.set_xlabel("Qubits (search space of 2 to the power n answers)"); ax.set_ylabel("Probability of correct answer")
     top = ax.secondary_xaxis("top"); top.set_xticks(n); top.set_xticklabels([str(r["fez_2q"]) for r in s])
     top.set_xlabel("Two-qubit gates after transpilation (IBM Fez)")
