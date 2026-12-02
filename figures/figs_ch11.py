@@ -27,7 +27,7 @@ def fig_11_1():
     box(ax, 0.12, 1.05, 1.93, 1.20, "serves users and\nacts through tools;\nmay be misused or\nmisaligned", title="Deployed model", k="asi", align="left")
     badge(ax, 1.95, 2.17, "4", k="secure")
     box(ax, 2.45, 1.05, 1.93, 1.20, "storage, backups,\ncommunication", title="Encrypted channels", k="today", align="left")
-    arrow(ax, 2.05, 3.60, 2.45, 4.30, color=INK); lbl(ax, 2.25, 3.98, "TLS", ha="center")
+    arrow(ax, 2.05, 3.60, 2.45, 4.30, color=INK); lbl(ax, 2.00, 4.03, "TLS", ha="right")
     arrow(ax, 3.41, 4.10, 3.41, 3.70, color=c("secure"), ls="--")
     arrow(ax, 1.08, 4.25, 1.08, 3.88, color=INK)
     arrow(ax, 1.75, 3.08, 1.75, 2.25, color=INK); lbl(ax, 1.81, 2.82, "release")
@@ -50,7 +50,7 @@ def fig_11_2():
     box(ax, 2.40, 0.02, 2.08, 0.70, "Ed25519 + ML-DSA-65", title=None, k="secure")
     for xs in (2.24, 3.80):
         arrow(ax, xs, 3.45, 3.02 if xs < 3 else 3.30, 2.90, color=c("secure"))
-    lbl(ax, 2.30, 3.15, "secret 1"); lbl(ax, 3.62, 3.15, "secret 2")
+    lbl(ax, 2.42, 3.08, "secret 1", ha="right"); lbl(ax, 3.62, 3.15, "secret 2")
     arrow(ax, 0.70, 3.45, 0.70, 1.80); lbl(ax, 0.76, 2.60, "plaintext")
     arrow(ax, 2.10, 2.52, 1.40, 1.80, color=c("secure")); lbl(ax, 1.68, 2.24, "key", ha="right")
     arrow(ax, 2.40, 1.30, 1.64, 1.30, color=INK); lbl(ax, 2.02, 1.48, "bound in", ha="center")

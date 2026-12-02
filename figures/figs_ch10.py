@@ -62,11 +62,11 @@ def fig_10_2():
     a3 = a2.twinx()
     a3.plot(x, [k["cv_isi"] for k in d], "--s", color=GREY, ms=4, lw=1.3, mfc="white")
     a2.plot([], [], "--s", color=GREY, ms=4, lw=1.3, mfc="white", label="CV of intervals (right axis)")
-    a3.set_ylim(0, 2.0); a3.set_yticks([0, 0.5, 1.0, 1.5, 2.0]); a3.set_ylabel("CV of intervals")
+    a3.set_ylim(0, 2.6); a3.set_yticks([0, 0.5, 1.0, 1.5, 2.0, 2.5]); a3.set_ylabel("CV of intervals")
     a3.spines["top"].set_visible(False)
     a2.legend(loc="upper left", frameon=False)
     a2.set_xlabel("External drive (multiple of the threshold rate)"); a2.set_ylabel("Mean rate (Hz)")
-    a2.set_ylim(0, 52); a2.set_xlim(0.6, 4.6)
+    a2.set_ylim(0, 68); a2.set_xlim(0.6, 4.6)
     a2.text(0, 1.04, "(b) Firing rate and spike irregularity against drive", transform=a2.transAxes, ha="left", va="bottom")
     tidy(a2)
     save(fig, OUT, "Fig_10_2_spiking_network")
@@ -74,13 +74,14 @@ def fig_10_2():
 def fig_10_3():
     L = R["timeline"]
     pts = [(1986, 7e3, "C. elegans", (6, -2)), (2023, 5.48e5, "larval fly", (-56, 0)), (2024, 5.45e7, "adult fly", (7, -6)),
-           (2024, 1.5e8, "human, 1 mm$^3$", (-78, 0)), (2025, 5e8, "mouse, 1 mm$^3$", (6, 2))]
+           (2024, 1.5e8, "human, 1 mm$^3$", (-78, -3)), (2025, 5e8, "mouse, 1 mm$^3$", (-6, 11))]
     fig = plt.figure(figsize=(W, 3.9)); ax = fig.add_axes([0.15, 0.14, 0.82, 0.80])
     ax.axhspan(5e10, 2e11, color=f("mind"), zorder=0); ax.text(1981, 1.1e11, "whole mouse brain", va="center", fontsize=FS)
     ax.axhspan(1e14, 1e15, color=f("mind"), zorder=0); ax.text(1981, 3.2e14, "whole human brain", va="center", fontsize=FS)
     for x, y, lab, off in pts:
         ax.plot(x, y, "o", color=c("mind"), ms=5, zorder=3)
         ax.annotate(lab, (x, y), xytext=off, textcoords="offset points", fontsize=FS, va="center", zorder=4,
+                    ha="right" if lab.startswith("mouse") else "left",
                     bbox=dict(fc="white", ec="none", pad=0.3))
     # projection: median and 10-90 years per tenfold
     yrs = np.linspace(2025, 2075, 200)

@@ -55,7 +55,7 @@ def fig_6_3():
     for x, t, k in pts:
         ax.add_patch(Circle((x, y), 0.08, fc=c(k), ec="white", zorder=5))
         ax.text(x, y - 0.18, t, ha="center", va="top", linespacing=1.05)
-    box(ax, 1.10, 0.02, 2.30, 0.40, "useful advantage needs both", k="missing", ls="--")
+    box(ax, 0.55, 0.02, 3.40, 0.62, "a useful advantage needs a model that is\nboth trainable and hard to simulate", k="missing", ls="--")
     save(fig, OUT, "Fig_6_3_trainability_tradeoff")
 
 E = json.load(open("data/lab6_extensions_results.json"))
@@ -78,7 +78,7 @@ def fig_6_4():
 def fig_6_5():
     A = E["amplitude_encoding"]; q = [a["qubits"] for a in A]
     fig = plt.figure(figsize=(W, 3.9)); ax = fig.add_axes([0.15, 0.13, 0.82, 0.60])
-    ax.semilogy(q, [a["cx"] for a in A], "-o", color=c("quantum"), ms=4, lw=1.7, label="amplitude encoding: CX gates")
+    ax.semilogy([a["qubits"] for a in A if a["cx"] > 0], [a["cx"] for a in A if a["cx"] > 0], "-o", color=c("quantum"), ms=4, lw=1.7, label="amplitude encoding: CX gates")
     ax.semilogy(q, [a["amplitudes"] for a in A], ":", color=GREY, lw=1.2, label="number of values loaded, $2^n$")
     ax.semilogy(q, q, "--s", color=GREY, ms=4, lw=1.2, mfc="white", label="angle encoding of n values: rotations")
     ax.set_xlabel("Qubits, n"); ax.set_ylabel("Count"); ax.set_xticks(q); ax.minorticks_off(); _tidy(ax)

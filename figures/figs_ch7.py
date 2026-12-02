@@ -7,7 +7,7 @@ D = json.load(open("data/lab7_results.json"))
 
 def fig_7_1():
     layers = [("Device design", "learned models of qubit\nlayouts and materials", "study"),
-              ("Calibration\nand control", "reinforcement learning\ndesigns robust gates", "demo"),
+              ("Calibration\nand control", "automatic device tuning;\nreinforcement learning\ndesigns robust gates", "demo"),
               ("Compilation", "AlphaTensor-Quantum cuts\nT-gate counts", "demo"),
               ("Error mitigation", "learned corrections to noisy\nexpectation values", "demo"),
               ("Error-correction\ndecoding", "AlphaQubit decoders on\nprocessor data, real time", "demo")]

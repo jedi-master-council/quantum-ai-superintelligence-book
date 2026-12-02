@@ -7,8 +7,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "fig"
 # ------------------------------------------------------------ Front matter Fig. 1: book map
 def book_map():
     parts = [("Part I. The quantum superintelligence hypothesis", "agi",
-              ["Hypothesis and scorecard", "When will AGI arrive?", "First circuit on hardware", "Testing quantum power"],
-              ["Scorecard for claims", "Personal AGI forecast", "First hardware run", "Benchmarking method"]),
+              ["Hypothesis and scorecard", "When will AGI arrive?", "First circuits and noise", "Testing quantum power"],
+              ["Scorecard for claims", "Personal AGI forecast", "First noisy runs", "Benchmarking method"]),
              ("Part II. Quantum machine intelligence", "quantum",
               ["Quantum neural networks", "Why quantum AI is hard", "AI building quantum computers"],
               ["Quantum classifier", "Skill in spotting hype", "AI-for-quantum lab"]),
@@ -126,7 +126,7 @@ def fig_1_2():
           (2014, 2, "Hameroff\nand Penrose"), (2017, 3, "Biamonte"), (2018, 1, "Preskill"), (2018, 3, "McClean"),
           (2019, 3, "Tang"), (2025, 1, "Google\nQuantum AI")]
     years = sorted(set(e[0] for e in ev))
-    rh = {y: (0.42 if any(e[0] == y and "\n" in e[2] for e in ev) else 0.27) for y in years}
+    rh = {y: (0.50 if any(e[0] == y and "\n" in e[2] for e in ev) else 0.27) for y in years}
     adds = [("Runaway", "machines\nredesigning\nthemselves", "Claim C"),
             ("Power", "far more\ncomputing\nfor AI", "Claim A"),
             ("Mind", "thought may\nrequire\nquantum\nphysics", "Claim B"),

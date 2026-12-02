@@ -23,8 +23,8 @@ def fig_3_1():
     arrow(ax, xr + bw / 2, yt, xr + bw / 2, yb + bh)
     ax.text(xr + bw / 2 - 0.1, 2.05, "circuit sent\nover the internet", ha="right", va="center", style="italic", color=GREY, linespacing=1.05)
     arrow(ax, xr, yb + bh / 2, xl + bw, yb + bh / 2)
-    arrow(ax, xl + bw / 2, yb + bh, xl + bw / 2, yt, color=c("quantum"), ls=(0, (4, 2)))
-    ax.text(xl + bw / 2 + 0.1, 2.05, "results\nreturned", ha="left", va="center", style="italic", color=GREY, linespacing=1.05)
+    arrow(ax, xl + bw - 0.25, yb + bh, xl + bw - 0.25, yt, color=c("quantum"), ls=(0, (4, 2)))
+    ax.text(xl + bw - 0.35, 2.05, "results\nreturned", ha="right", va="center", style="italic", color=GREY, linespacing=1.05)
     save(fig, OUT, "Fig_3_1_cloud_workflow")
 
 def fig_3_6():
@@ -67,8 +67,8 @@ def fig_3_7():
     xs = np.arange(4)
     ax.bar(xs - 0.2, ide, 0.38, color=f("today"), ec=c("today"), lw=0.9, label="Ideal simulator")
     ax.bar(xs + 0.2, noi, 0.38, color=c("quantum"), ec=c("quantum"), lw=0.9, label="Noise model of IBM Fez (Heron)")
-    for x, v in zip(xs, noi):
-        ax.text(x + 0.2, v + 0.012, f"{v:.3f}", ha="center")
+    for x, v, w in zip(xs, noi, ide):
+        ax.text(x + 0.2, max(v, w) + 0.012, f"{v:.3f}", ha="center")
     ax.set_xticks(xs); ax.set_xticklabels(keys); ax.set_xlabel("Measured bit string (qubit 1, qubit 0)")
     ax.set_ylabel(f"Probability ({S:,} shots)"); ax.set_ylim(0, 0.6)
     ax.spines["right"].set_visible(False); ax.spines["top"].set_visible(False)

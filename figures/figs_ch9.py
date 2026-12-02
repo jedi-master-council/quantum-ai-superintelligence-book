@@ -18,8 +18,7 @@ def fig_9_1():
                 logI = np.where(base > 0, np.log(base) / (1 - a), np.inf)
         I = np.exp(np.minimum(logI, np.log(1e6)))
         ax.semilogy(t, I, color=c("sing") if a > 1 else (c("asi") if a == 1 else c("agi")), ls=ls, lw=1.9, label=lab)
-    ax.axhline(1000, color=GREY, lw=0.8, ls=":")
-    ax.text(29.5, 700, "transition threshold: 1,000 × AGI", ha="right", va="top", color=GREY, zorder=6, bbox=dict(fc="white", ec="none", pad=0.3))
+    ax.axhline(1000, color=GREY, lw=0.8, ls=":", label="transition threshold: 1,000 × AGI")
     ax.set_xlim(0, 30); ax.set_ylim(0.8, 1e5)
     ax.set_xlabel("Years after AGI"); ax.set_ylabel("Capability (AGI = 1)")
     ax.minorticks_off(); ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
@@ -38,7 +37,7 @@ def fig_9_2():
     for i, (t, d, k) in enumerate(inputs):
         y0 = y - bh
         box(ax, 0.02, y0, bw, bh, d, title=t, k=k, align="left", ls="--" if k == "quantum" else "-")
-        arrow(ax, 0.02 + bw, y0 + bh / 2, 2.55, 2.30, color=GREY)
+        arrow(ax, 0.02 + bw, y0 + bh / 2, 2.55, 2.90 - i * 0.28, color=GREY)
         y = y0 - 0.16
     box(ax, 2.55, 1.55, 1.93, 1.50, "Simulate growth of\ncapability after AGI:\n$dI/dt = r\\,I^{\\alpha}$", title="Monte Carlo model", k="today", align="left")
     arrow(ax, 3.52, 1.55, 3.52, 1.05)
@@ -85,6 +84,7 @@ def fig_9_5():
     ax.semilogx(x, [C[k]["p10"] for k in keys], "--s", color=c("sing"), ms=4, lw=1.3, mfc="white", label="10% point (left)")
     ax2.semilogx(x, [C[k]["p_by_2045"] for k in keys], ":^", color=c("asi"), ms=4, lw=1.6, mfc="white", label="probability by 2045 (right)")
     ax.set_xticks(x); ax.set_xticklabels(["1.5", "2", "3", "10", "20", "100"]); ax.minorticks_off(); ax2.minorticks_off()
+    tl = ax.get_xticklabels(); tl[0].set_ha("right"); tl[1].set_ha("left")
     ax.set_xlabel("Largest possible growth of capability in one year (factor)")
     ax.set_ylabel("Year"); ax.set_ylim(2035, 2065); ax2.set_ylim(0, 0.3); ax2.set_ylabel("Probability")
     ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
@@ -99,7 +99,7 @@ def fig_9_6():
     ax.plot(yrs, Rr["prior"]["cdf"], color=GREY, lw=2.0, ls=(0, (6, 1.5, 1.5, 1.5)), label="prior, before measurement")
     for k, ls in (("measured 0.8", (0, (5, 2))), ("measured 1.0", "-"), ("measured 1.2", (0, (1.5, 1.5)))):
         ax.plot(yrs, Rr[k]["cdf"], color=c("sing"), ls=ls, lw=1.7, label="measured α = " + k.split()[-1])
-    ax.axvline(2045, color=GREY, lw=0.7); ax.text(2046, 0.04, "2045", color=GREY)
+    ax.axvline(2045, color=GREY, lw=0.7); ax.text(2043, 0.97, "2045", color=GREY, ha="right", va="top")
     ax.set_xlim(2025, 2150); ax.set_ylim(0, 1); ax.set_xlabel("Year"); ax.set_ylabel("Probability of transition by year")
     ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)

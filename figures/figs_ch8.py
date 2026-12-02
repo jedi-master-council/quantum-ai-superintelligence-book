@@ -9,7 +9,7 @@ def fig_8_1():
     ms = [("M1", "Agents complete\nweek-long tasks", "today", "Reliability of\nalgorithms", False),
           ("M2", "AI carries out most\nAI research", "today", "Compute for\nexperiments", False),
           ("M3", "AGI: every task,\nbetter and cheaper", "agi", "Energy, materials\nand robotics", True),
-          ("M4", "ASI: far beyond\nthe best humans", "asi", "Energy and\nalgorithmic insight", True)]
+          ("M4", "ASI: far beyond\nthe best humans", "asi", "Compute, energy,\nalgorithmic insight", True)]
     H = 5.15; fig, ax = canvas(H)
     top = H - 0.02
     ax.text(0.14, top, "Milestone", va="top", fontweight="bold")
@@ -54,7 +54,7 @@ def fig_8_2():
             ax.text(x0 + 4 * cw + 0.38, y - rh / 2, "possible", ha="center", va="center", color=c("quantum"), fontweight="bold")
         ax.plot([0.02, W - 0.02], [y - rh, y - rh], color="#C5CBD2", lw=0.6)
     ax.plot([0.02, W - 0.02], [top, top], color=INK, lw=0.8)
-    ly = 0.12
+    ly = 0.17
     for k, (v, t) in enumerate([(2, "binding"), (1, "important"), (0, "minor")]):
         xx = 0.20 + k * 1.25
         r = [0.05, 0.10, 0.16][v]
