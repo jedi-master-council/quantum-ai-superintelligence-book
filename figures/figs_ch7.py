@@ -10,7 +10,7 @@ def fig_7_1():
               ("Calibration\nand control", "automatic device tuning;\nreinforcement learning\ndesigns robust gates", "demo"),
               ("Compilation", "AlphaTensor-Quantum cuts\nT-gate counts", "demo"),
               ("Error mitigation", "learned corrections to noisy\nexpectation values", "demo"),
-              ("Error-correction\ndecoding", "AlphaQubit decoders on\nprocessor data, real time", "demo")]
+              ("Error-correction\ndecoding", "AlphaQubit decoders on\nreal processor data", "demo")]
     sty = {"demo": ("quantum", "-", "demonstrated"), "study": ("today", "--", "under study")}
     H = 4.75; fig, ax = canvas(H)
     lw_, rw_ = 1.62, 2.30; lx, rx = 0.02, W - 0.02 - 2.30

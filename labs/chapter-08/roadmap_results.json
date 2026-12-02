@@ -25,7 +25,7 @@
    "p10": 2036.2,
    "median": 2042.9,
    "p90": 2055.4,
-   "constraint": "energy and algorithmic insight",
+   "constraint": "compute, energy and algorithmic insight",
    "quantum_relievable": true
   }
  },
@@ -55,7 +55,7 @@
    "p10": 2036.2,
    "median": 2042.4,
    "p90": 2053.9,
-   "constraint": "energy and algorithmic insight",
+   "constraint": "compute, energy and algorithmic insight",
    "quantum_relievable": true
   }
  },
@@ -87,7 +87,7 @@
     "M4 ASI: far beyond the best humans",
     5.0,
     3.0,
-    "energy and algorithmic insight",
+    "compute, energy and algorithmic insight",
     true
    ]
   ],

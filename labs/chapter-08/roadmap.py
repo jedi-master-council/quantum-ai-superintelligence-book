@@ -19,7 +19,7 @@ MILESTONES = [
     ("M1 Agents complete week-long tasks", 3.5, 1.8, "reliability of algorithms", False),
     ("M2 AI carries out most AI research", 3.0, 2.2, "compute for experiments", False),
     ("M3 AGI: every task, better and cheaper", 4.0, 2.5, "energy, materials and robotics", True),
-    ("M4 ASI: far beyond the best humans", 5.0, 3.0, "energy and algorithmic insight", True),
+    ("M4 ASI: far beyond the best humans", 5.0, 3.0, "compute, energy and algorithmic insight", True),
 ]
 FTQC_YEAR = (2032.0, 2042.0)      # useful error-corrected quantum computer, uniform range
 QUANTUM_SPEEDUP = 0.15            # fraction by which relievable durations shorten once FTQC exists
