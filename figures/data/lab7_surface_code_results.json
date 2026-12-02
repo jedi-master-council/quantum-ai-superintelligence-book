@@ -1,0 +1,261 @@
+{
+ "shots_per_point": 400000,
+ "noise": "uniform circuit-level depolarising noise, probability p for every operation",
+ "decoder": "minimum-weight perfect matching (PyMatching)",
+ "rounds": "3 x distance",
+ "versions": {
+  "stim": "1.16.0",
+  "pymatching": "2.4.0"
+ },
+ "points": [
+  {
+   "distance": 3,
+   "physical_error": 0.001,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 860,
+   "logical_error_per_shot": 0.00215,
+   "logical_error_per_round": 0.00023934667199870807,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 3,
+   "physical_error": 0.002,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 3388,
+   "logical_error_per_shot": 0.00847,
+   "logical_error_per_round": 0.0009482731426950219,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 3,
+   "physical_error": 0.003,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 7487,
+   "logical_error_per_shot": 0.0187175,
+   "logical_error_per_round": 0.0021151624653357737,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 3,
+   "physical_error": 0.005,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 18852,
+   "logical_error_per_shot": 0.04713,
+   "logical_error_per_round": 0.005470024897508918,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 3,
+   "physical_error": 0.007,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 33900,
+   "logical_error_per_shot": 0.08475,
+   "logical_error_per_round": 0.010212449730102546,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 3,
+   "physical_error": 0.01,
+   "rounds": 9,
+   "shots": 400000,
+   "logical_errors": 60040,
+   "logical_error_per_shot": 0.1501,
+   "logical_error_per_round": 0.01944302368073414,
+   "data_qubits": 9,
+   "physical_qubits": 17,
+   "detectors": 72
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.001,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 161,
+   "logical_error_per_shot": 0.0004025,
+   "logical_error_per_round": 2.6843418954813902e-05,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.002,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 1252,
+   "logical_error_per_shot": 0.00313,
+   "logical_error_per_round": 0.00020927872210169118,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.003,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 4197,
+   "logical_error_per_shot": 0.0104925,
+   "logical_error_per_round": 0.0007064442929517467,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.005,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 17524,
+   "logical_error_per_shot": 0.04381,
+   "logical_error_per_round": 0.003047299695568384,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.007,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 41326,
+   "logical_error_per_shot": 0.103315,
+   "logical_error_per_round": 0.0076562952334964796,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 5,
+   "physical_error": 0.01,
+   "rounds": 15,
+   "shots": 400000,
+   "logical_errors": 87693,
+   "logical_error_per_shot": 0.2192325,
+   "logical_error_per_round": 0.018870713844702902,
+   "data_qubits": 25,
+   "physical_qubits": 49,
+   "detectors": 360
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.001,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 21,
+   "logical_error_per_shot": 5.25e-05,
+   "logical_error_per_round": 2.5001250085199267e-06,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.002,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 422,
+   "logical_error_per_shot": 0.001055,
+   "logical_error_per_round": 5.028864198464156e-05,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.003,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 1891,
+   "logical_error_per_shot": 0.0047275,
+   "logical_error_per_round": 0.00022613889994754777,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.005,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 13124,
+   "logical_error_per_shot": 0.03281,
+   "logical_error_per_round": 0.0016133930460162649,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.007,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 41507,
+   "logical_error_per_shot": 0.1037675,
+   "logical_error_per_round": 0.005507701040396551,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  },
+  {
+   "distance": 7,
+   "physical_error": 0.01,
+   "rounds": 21,
+   "shots": 400000,
+   "logical_errors": 107889,
+   "logical_error_per_shot": 0.2697225,
+   "logical_error_per_round": 0.018123452463427392,
+   "data_qubits": 49,
+   "physical_qubits": 97,
+   "detectors": 1008
+  }
+ ],
+ "suppression": [
+  {
+   "physical_error": 0.001,
+   "lambda_3_to_5": 8.916400418352275,
+   "lambda_5_to_7": 10.736830703799567
+  },
+  {
+   "physical_error": 0.002,
+   "lambda_3_to_5": 4.531149336023965,
+   "lambda_5_to_7": 4.161550478249266
+  },
+  {
+   "physical_error": 0.003,
+   "lambda_3_to_5": 2.9940966137584026,
+   "lambda_5_to_7": 3.123939725167162
+  },
+  {
+   "physical_error": 0.005,
+   "lambda_3_to_5": 1.7950400170563618,
+   "lambda_5_to_7": 1.888752218867357
+  },
+  {
+   "physical_error": 0.007,
+   "lambda_3_to_5": 1.33386310462831,
+   "lambda_5_to_7": 1.390107265688704
+  },
+  {
+   "physical_error": 0.01,
+   "lambda_3_to_5": 1.0303279378162944,
+   "lambda_5_to_7": 1.041231734559597
+  }
+ ],
+ "seconds": 162.9
+}

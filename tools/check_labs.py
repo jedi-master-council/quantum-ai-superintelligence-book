@@ -9,9 +9,10 @@ each month twice: once with the pinned versions in requirements.txt, which
 should always pass, and once with the newest versions of every package, which
 gives early warning that a platform or library change has broken a lab.
 
-Usage:  python tools/check_labs.py [--tier fast|full] [--out LAB_HEALTH.md]
+Usage:  python tools/check_labs.py [--tier fast|full|extra] [--out LAB_HEALTH.md]
   fast  the models and tools that run in seconds (every push)
   full  every lab, including the noisy quantum simulations (monthly)
+  extra the five labs that need requirements-extra.txt (Labs 3.6, 7.5, 7.6, 8.4 and 11.3)
 """
 import argparse, datetime as dt, importlib.metadata as md, json, os, platform, subprocess, sys, time
 
@@ -57,6 +58,17 @@ CHECKS = [
     ("Labs 9.2 and 9.3", "chapter-09/singularity_extensions.py", [], "full", 1800, "singularity_extensions_results.json", []),
     ("Labs 10.1 to 10.3 brain", "chapter-10/lab10_brain.py", [], "full", 2400, "lab10_results.json",
      [(("timeline", "human_emulation", 1), 2062.9, 0.05)]),
+    ("Lab 3.6 second vendor's noise (extra packages)", "chapter-03/lab3_second_vendor.py", [], "extra", 1200, "lab3_second_vendor_results.json",
+     [(("qubits_on_device",), 105, None), (("ghz", 0, "p_correct"), 0.986, 0.01), (("ghz", 10, "p_correct"), 0.844, 0.01)]),
+    ("Lab 7.5 surface code (extra packages)", "chapter-07/lab7_surface_code.py", [], "extra", 2400, "lab7_surface_code_results.json",
+     [(("points", 0, "physical_qubits"), 17, None), (("suppression", 0, "lambda_3_to_5"), 8.92, 0.05), (("suppression", 3, "lambda_3_to_5"), 1.80, 0.02)]),
+    ("Lab 7.6 resource estimate (extra packages)", "chapter-07/lab7_resource_estimate.py", [], "extra", 600, "lab7_resource_estimate_results.json",
+     [(("rows", 4, "fewest_qubits", "physical_qubits"), 2011430, None), (("rows", 5, "fewest_qubits", "physical_qubits"), 238530, None)]),
+    ("Lab 8.4 data centres (extra packages; dated copy of the table)", "chapter-08/lab8_data_centres.py", [], "extra", 120, "lab8_data_centres_results.json",
+     [(("sites_with_current_compute",), 81, None), (("all_sites", "power_mw"), 16285.03, 0.1)]),
+    ("Lab 11.3 post-quantum TLS (offline: the script starts; no server is contacted)", "chapter-11/lab11_pq_tls.py", ["--offline"], "extra", 60, "lab11_pq_tls_results.json",
+     [(("offline",), True, None)]),
+
 ]
 
 
@@ -88,12 +100,13 @@ def run(check):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tier", choices=["fast", "full"], default="fast")
+    ap.add_argument("--tier", choices=["fast", "full", "extra"], default="fast")
     ap.add_argument("--out", default=os.path.join(ROOT, "LAB_HEALTH.md"))
     a = ap.parse_args()
-    sel = [c for c in CHECKS if a.tier == "full" or c[3] == "fast"]
+    sel = [c for c in CHECKS if (a.tier == "extra" and c[3] == "extra") or (a.tier == "full" and c[3] != "extra") or (a.tier == "fast" and c[3] == "fast")]
     vers = []
-    for pkg in ("qiskit", "qiskit-aer", "qiskit-ibm-runtime", "numpy", "scipy", "scikit-learn", "cryptography", "matplotlib"):
+    for pkg in (("stim", "pymatching", "qdk", "cirq-core", "cirq-google", "qsimcirq", "pandas") if a.tier == "extra" else
+                ("qiskit", "qiskit-aer", "qiskit-ibm-runtime", "numpy", "scipy", "scikit-learn", "cryptography", "matplotlib")):
         try: vers.append(f"{pkg} {md.version(pkg)}")
         except md.PackageNotFoundError: vers.append(f"{pkg} not installed")
     lines = [f"# Lab health, {dt.date.today().isoformat()} ({a.tier} check)", "",
@@ -106,6 +119,11 @@ def main():
         st, t, note = run(c); bad += st != "pass"
         lines.append(f"| {c[0]} | {st} | {t:.0f} | {note} |")
         print(f"{c[0]:42s} {st:8s} {t:6.0f}s  {note}")
+    if a.tier == "extra":
+        lines += ["", "Lab 11.3 contacts public test servers, so the check above only confirms that the script starts.",
+                  "Its Parts A and B were run by hand on 2 December 2026. Part C needs the OpenSSL command-line tool,",
+                  "version 3.5 or later, and has not been exercised with that version: the checking environment had OpenSSL 3.0.13,",
+                  "on which Part C reported the classical handshake as designed."]
     open(a.out, "w").write("\n".join(lines) + "\n")
     sys.exit(1 if bad else 0)
 

@@ -9,15 +9,15 @@ The repository holds the code for the labs, the scripts that draw every original
 | Folder | What it holds |
 |---|---|
 | `labs/chapter-02/` | Lab 2.1: a personal AGI forecast combining a survey fit, a compute-threshold model and a task-horizon model |
-| `labs/chapter-03/` | Lab 3.1 (an entangled pair, ideal and noisy), Lab 3.2 (how noise grows with the circuit), Labs 3.3 and 3.4 (a CHSH test and the processor's calibration data) and Lab 3.5 (planning a month of experiments within a free allowance) |
+| `labs/chapter-03/` | Lab 3.1 (an entangled pair, ideal and noisy), Lab 3.2 (how noise grows with the circuit), Labs 3.3 and 3.4 (a CHSH test and the processor's calibration data) Lab 3.5 (planning a month of experiments within a free allowance) and Lab 3.6 (the same circuits under Google's published Willow noise data, with Cirq) |
 | `labs/chapter-04/` | Grover's search on 2 to 5 qubits, ideal and under the IBM Fez and Sherbrooke noise models; Shor's algorithm for 15 and a simulated quantum magnet; Lab 4.5, a claim checker that keeps a dated evidence log (`claims.json` holds the worked examples) |
 | `labs/chapter-05/` | A small quantum neural network and a quantum kernel against classical baselines |
 | `labs/chapter-06/` | Barren plateaus: gradient variance against qubit number and circuit depth |
-| `labs/chapter-07/` | AI for quantum computing: learned error correction of results and a learned decoder |
-| `labs/chapter-08/` | The build roadmap: milestone dates with and without quantum relief |
+| `labs/chapter-07/` | AI for quantum computing: learned error correction of results and a learned decoder; Lab 7.5 (the surface code below and above its threshold, with Stim and PyMatching) and Lab 7.6 (the cost of an error-corrected simulation, with the Microsoft Quantum resource estimator) |
+| `labs/chapter-08/` | The build roadmap: milestone dates with and without quantum relief; Lab 8.4 (the energy arithmetic checked against Epoch AI's table of AI data centres; a dated copy of the table is in `data/`) |
 | `labs/chapter-09/` | Dating a singularity-type transition (imports the Chapter 2 forecast) |
 | `labs/chapter-10/` | A spiking network in NumPy, a quantum neuron under noise, and a brain-emulation timeline |
-| `labs/chapter-11/` | Protecting a model file with hybrid post-quantum cryptography, and Mosca's inequality for AI assets |
+| `labs/chapter-11/` | Protecting a model file with hybrid post-quantum cryptography, and Mosca's inequality for AI assets; Lab 11.3 (post-quantum key exchange on live connections, using the public test pages of Cloudflare and the Open Quantum Safe project) |
 | `labs/chapter-12/` | Lab 12.1: the annual review in one command, with the indicator template and the inputs of Table 12.2 |
 | `tools/check_labs.py` | The lab health check: runs every lab and compares its headline numbers with the book |
 | `tools/run_hardware.py` | Runs the hardware versions of Labs 3.1, 4.1, 5.1, 7.1 and 10.2 on one IBM processor as a single batched job, after estimating the processor time with the model of Lab 3.5; `--backend fake` rehearses the whole run on the IBM Fez noise model without an account |
@@ -61,11 +61,11 @@ Every figure uses the same colours for the same ideas: grey for today's AI and c
 | qiskit-aer | 0.18.4 |
 | qiskit-ibm-runtime | 0.52.1 |
 
-The full list is pinned in `requirements.txt`. With these versions and the fixed seeds in the code, the labs reproduce the results printed in the book exactly.
+The full list is pinned in `requirements.txt`. Labs 3.6, 7.5, 7.6 and 8.4 need the further packages pinned in `requirements-extra.txt` (Stim, PyMatching, the Microsoft Quantum Development Kit, Cirq and pandas); Lab 11.3 uses only the Python standard library. With these versions and the fixed seeds in the code, the labs reproduce the results printed in the book exactly.
 
 ## Lab health
 
-`python tools/check_labs.py --tier full` runs every lab and compares its headline numbers with the book, writing `LAB_HEALTH.md`. A workflow repeats the check every month, once with the pinned versions and once with the newest release of every package, so that a change in Qiskit or another library that breaks a lab is noticed and fixed here. `LAB_HEALTH.md` records the latest result. If a lab is marked *changed* or *fail*, its notes say what differs from the book.
+`python tools/check_labs.py --tier full` runs every lab and compares its headline numbers with the book, writing `LAB_HEALTH.md`. A workflow repeats the check every month, once with the pinned versions and once with the newest release of every package, so that a change in Qiskit or another library that breaks a lab is noticed and fixed here. `LAB_HEALTH.md` records the latest result, and `LAB_HEALTH_EXTRA.md` the result of `--tier extra` for the five labs that use the extra packages. If a lab is marked *changed* or *fail*, its notes say what differs from the book.
 
 ## Licence
 

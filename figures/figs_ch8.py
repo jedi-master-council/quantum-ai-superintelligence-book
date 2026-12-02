@@ -118,7 +118,23 @@ def fig_8_5():
     ax.legend(hs, ls_, loc="lower left", bbox_to_anchor=(-0.17, 1.0), ncol=2, frameon=False, columnspacing=1.0, handlelength=2.2)
     save(fig, OUT, "Fig_8_5_training_power")
 
+def fig_8_6():
+    T = json.load(open("data/lab8_data_centres_results.json"))
+    top = T["top10"][::-1]
+    fig = plt.figure(figsize=(W, 4.3)); ax = fig.add_axes([0.47, 0.13, 0.50, 0.78])
+    y = np.arange(len(top))
+    ax.barh(y, [t["power_mw"] / 1000 for t in top], 0.62, color=f("today"), ec=c("today"), lw=0.9)
+    for yi, t in zip(y, top):
+        ax.text(t["power_mw"] / 1000 + 0.03, yi, f"{t['h100e'] / 1e6:.2f} M", va="center", ha="left")
+    ax.set_yticks(y); ax.set_yticklabels([t["name"].replace("Anthropic-Amazon ", "Amazon ").replace("Microsoft Fairwater", "Fairwater").replace("OpenAI Stargate", "Stargate") for t in top])
+    ax.set_xlim(0, 1.75); ax.set_xlabel("Electrical power (GW)")
+    ax.xaxis.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False); ax.tick_params(axis="y", length=0)
+    ax.text(1.75, len(top) - 0.35, "H100 equivalents", ha="right", va="bottom", style="italic")
+    save(fig, OUT, "Fig_8_6_data_centres")
+
+
 if __name__ == "__main__":
-    for fn in (fig_8_1, fig_8_2, fig_8_3, fig_8_4, fig_8_5):
+    for fn in (fig_8_1, fig_8_2, fig_8_3, fig_8_4, fig_8_5, fig_8_6):
         fn()
     print("done")

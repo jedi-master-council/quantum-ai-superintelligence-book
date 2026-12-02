@@ -1,0 +1,118 @@
+{
+ "processor": "willow_pink",
+ "qubits_on_device": 105,
+ "couplers": 182,
+ "shots": 4000,
+ "line": [
+  "q(0, 6)",
+  "q(0, 7)",
+  "q(0, 8)",
+  "q(1, 8)",
+  "q(1, 7)",
+  "q(1, 6)",
+  "q(1, 5)",
+  "q(2, 5)",
+  "q(2, 4)",
+  "q(3, 4)",
+  "q(3, 3)",
+  "q(4, 3)"
+ ],
+ "calibration_medians": {
+  "single_qubit_idle_t1_micros": 70.17575594332381,
+  "single_qubit_p00_error": 0.0037199999999999677,
+  "single_qubit_p11_error": 0.010619999999999984,
+  "single_qubit_rb_incoherent_error_per_gate": 0.00022663347551293844,
+  "single_qubit_rb_pauli_error_per_gate": 0.00040461714515024894,
+  "single_qubit_readout_separation_error": 0.00034706529903218847,
+  "two_qubit_parallel_cz_gate_xeb_entangler_phi_error_per_cycle": 0.010930817752147881,
+  "two_qubit_parallel_cz_gate_xeb_entangler_theta_error_per_cycle": 0.019498545040885044,
+  "two_qubit_parallel_cz_gate_xeb_pauli_error_per_cycle": 0.0034428202674625583
+ },
+ "versions": {
+  "cirq": "1.7.0",
+  "qsimcirq": "0.22.1"
+ },
+ "bell_ideal": {
+  "00": 1963,
+  "11": 2037
+ },
+ "bell_noisy": {
+  "00": 1995,
+  "01": 35,
+  "10": 39,
+  "11": 1931
+ },
+ "bell_ops": {
+  "CZPowGate": 1,
+  "MeasurementGate": 1,
+  "PhasedXZGate": 4
+ },
+ "ghz": [
+  {
+   "n": 2,
+   "p_correct": 0.986,
+   "two_qubit_gates": 2,
+   "ibm_fez_p_correct": 0.96725
+  },
+  {
+   "n": 3,
+   "p_correct": 0.969,
+   "two_qubit_gates": 2,
+   "ibm_fez_p_correct": 0.95975
+  },
+  {
+   "n": 4,
+   "p_correct": 0.9595,
+   "two_qubit_gates": 3,
+   "ibm_fez_p_correct": 0.94475
+  },
+  {
+   "n": 5,
+   "p_correct": 0.93775,
+   "two_qubit_gates": 4,
+   "ibm_fez_p_correct": 0.9355
+  },
+  {
+   "n": 6,
+   "p_correct": 0.92225,
+   "two_qubit_gates": 5,
+   "ibm_fez_p_correct": 0.921
+  },
+  {
+   "n": 7,
+   "p_correct": 0.9095,
+   "two_qubit_gates": 6,
+   "ibm_fez_p_correct": 0.8955
+  },
+  {
+   "n": 8,
+   "p_correct": 0.90825,
+   "two_qubit_gates": 7,
+   "ibm_fez_p_correct": 0.877
+  },
+  {
+   "n": 9,
+   "p_correct": 0.88875,
+   "two_qubit_gates": 8,
+   "ibm_fez_p_correct": 0.8745
+  },
+  {
+   "n": 10,
+   "p_correct": 0.865,
+   "two_qubit_gates": 9,
+   "ibm_fez_p_correct": 0.858
+  },
+  {
+   "n": 11,
+   "p_correct": 0.854,
+   "two_qubit_gates": 10,
+   "ibm_fez_p_correct": 0.85275
+  },
+  {
+   "n": 12,
+   "p_correct": 0.8435,
+   "two_qubit_gates": 11,
+   "ibm_fez_p_correct": 0.8515
+  }
+ ]
+}

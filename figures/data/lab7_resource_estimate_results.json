@@ -1,0 +1,206 @@
+{
+ "model": "transverse-field Ising model on a square lattice, J = h = 1, first-order Trotter, step 0.25, 10 steps",
+ "architecture": {
+  "gate_time_ns": 100,
+  "measurement_time_ns": 500
+ },
+ "max_error": 0.01,
+ "error_correction": "surface code with round-based magic-state factories (estimator defaults)",
+ "versions": {
+  "qdk": "1.34.0",
+  "cirq": "1.7.0"
+ },
+ "rows": [
+  {
+   "lattice": 4,
+   "spins": 16,
+   "bonds": 24,
+   "rotations": 400,
+   "physical_error": 0.001,
+   "solutions": 8,
+   "fewest_qubits": {
+    "physical_qubits": 364685,
+    "runtime_s": 0.09175,
+    "error": 0.007426266194133846
+   },
+   "fastest": {
+    "physical_qubits": 1170125,
+    "runtime_s": 0.04037,
+    "error": 0.008470085698683847
+   },
+   "physical_per_spin": 22792.8125
+  },
+  {
+   "lattice": 4,
+   "spins": 16,
+   "bonds": 24,
+   "rotations": 400,
+   "physical_error": 0.0001,
+   "solutions": 6,
+   "fewest_qubits": {
+    "physical_qubits": 42605,
+    "runtime_s": 0.04771,
+    "error": 0.006712979748228846
+   },
+   "fastest": {
+    "physical_qubits": 200085,
+    "runtime_s": 0.01835,
+    "error": 0.0073657316986838455
+   },
+   "physical_per_spin": 2662.8125
+  },
+  {
+   "lattice": 6,
+   "spins": 36,
+   "bonds": 60,
+   "rotations": 960,
+   "physical_error": 0.001,
+   "solutions": 8,
+   "fewest_qubits": {
+    "physical_qubits": 880770,
+    "runtime_s": 0.15075,
+    "error": 0.008685566295436561
+   },
+   "fastest": {
+    "physical_qubits": 2293290,
+    "runtime_s": 0.07839,
+    "error": 0.00934749666733656
+   },
+   "physical_per_spin": 24465.833333333332
+  },
+  {
+   "lattice": 6,
+   "spins": 36,
+   "bonds": 60,
+   "rotations": 960,
+   "physical_error": 0.0001,
+   "solutions": 6,
+   "fewest_qubits": {
+    "physical_qubits": 139230,
+    "runtime_s": 0.10251,
+    "error": 0.005957160667352841
+   },
+   "fastest": {
+    "physical_qubits": 220190,
+    "runtime_s": 0.04221,
+    "error": 0.00611997066733656
+   },
+   "physical_per_spin": 3867.5
+  },
+  {
+   "lattice": 10,
+   "spins": 100,
+   "bonds": 180,
+   "rotations": 2800,
+   "physical_error": 0.001,
+   "solutions": 8,
+   "fewest_qubits": {
+    "physical_qubits": 2011430,
+    "runtime_s": 0.34605,
+    "error": 0.0075847600611099455
+   },
+   "fastest": {
+    "physical_qubits": 14323910,
+    "runtime_s": 0.185822,
+    "error": 0.009996451121824653
+   },
+   "physical_per_spin": 20114.3
+  },
+  {
+   "lattice": 10,
+   "spins": 100,
+   "bonds": 180,
+   "rotations": 2800,
+   "physical_error": 0.0001,
+   "solutions": 4,
+   "fewest_qubits": {
+    "physical_qubits": 238530,
+    "runtime_s": 0.177008,
+    "error": 0.0050528165927413386
+   },
+   "fastest": {
+    "physical_qubits": 319130,
+    "runtime_s": 0.095312,
+    "error": 0.005992319653237339
+   },
+   "physical_per_spin": 2385.3
+  },
+  {
+   "lattice": 14,
+   "spins": 196,
+   "bonds": 364,
+   "rotations": 5600,
+   "physical_error": 0.001,
+   "solutions": 7,
+   "fewest_qubits": {
+    "physical_qubits": 3710217,
+    "runtime_s": 0.62045,
+    "error": 0.009981605597202453
+   },
+   "fastest": {
+    "physical_qubits": 6583217,
+    "runtime_s": 0.37227,
+    "error": 0.006635489158620453
+   },
+   "physical_per_spin": 18929.678571428572
+  },
+  {
+   "lattice": 14,
+   "spins": 196,
+   "bonds": 364,
+   "rotations": 5600,
+   "physical_error": 0.0001,
+   "solutions": 3,
+   "fewest_qubits": {
+    "physical_qubits": 327453,
+    "runtime_s": 0.272998,
+    "error": 0.00330797461424197
+   },
+   "fastest": {
+    "physical_qubits": 391201,
+    "runtime_s": 0.173726,
+    "error": 0.00653151042842197
+   },
+   "physical_per_spin": 1670.6785714285713
+  },
+  {
+   "lattice": 20,
+   "spins": 400,
+   "bonds": 760,
+   "rotations": 11600,
+   "physical_error": 0.001,
+   "solutions": 5,
+   "fewest_qubits": {
+    "physical_qubits": 5224362,
+    "runtime_s": 1.19705,
+    "error": 0.007107687745393942
+   },
+   "fastest": {
+    "physical_qubits": 6591046,
+    "runtime_s": 0.813994,
+    "error": 0.008340047177125942
+   },
+   "physical_per_spin": 13060.905
+  },
+  {
+   "lattice": 20,
+   "spins": 400,
+   "bonds": 760,
+   "rotations": 11600,
+   "physical_error": 0.0001,
+   "solutions": 1,
+   "fewest_qubits": {
+    "physical_qubits": 431078,
+    "runtime_s": 0.430938,
+    "error": 0.007014190410545772
+   },
+   "fastest": {
+    "physical_qubits": 431078,
+    "runtime_s": 0.430938,
+    "error": 0.007014190410545772
+   },
+   "physical_per_spin": 1077.695
+  }
+ ],
+ "seconds": 1.0
+}

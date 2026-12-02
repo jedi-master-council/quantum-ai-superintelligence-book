@@ -246,7 +246,22 @@ def fig_3_11():
     save(fig, OUT, "Fig_3_11_allowance_planner")
 
 
+def fig_3_12():
+    V = json.load(open("data/lab3_second_vendor_results.json"))
+    n = [r["n"] for r in V["ghz"]]; w = [r["p_correct"] for r in V["ghz"]]; i = [r["ibm_fez_p_correct"] for r in V["ghz"]]
+    fig = plt.figure(figsize=(W, 3.2)); ax = fig.add_axes([0.15, 0.16, 0.82, 0.80])
+    ax.axhline(1.0, color=GREY, ls=(0, (5, 2)), lw=1.2, label="Ideal simulator")
+    ax.plot(n, i, marker="o", ms=5, color=c("quantum"), lw=1.8, label="Noise model of IBM Fez")
+    ax.plot(n, w, marker="s", ms=5, color=c("agi"), mfc="white", lw=1.6, ls=(0, (4, 2)), label="Noise model of Google Willow")
+    ax.set_xlabel("Number of entangled qubits (GHZ state)"); ax.set_ylabel("Probability correct")
+    ax.set_ylim(0.8, 1.02); ax.set_xticks(n[::2])
+    ax.spines["right"].set_visible(False); ax.spines["top"].set_visible(False)
+    ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="lower left")
+    save(fig, OUT, "Fig_3_12_second_vendor")
+
+
 if __name__ == "__main__":
-    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_3_9, fig_3_10, fig_3_11, fig_12_1, fig_12_2, fig_12_3):
+    for fn in (fig_3_1, fig_3_6, fig_3_7, fig_3_8, fig_3_9, fig_3_10, fig_3_11, fig_3_12, fig_12_1, fig_12_2, fig_12_3):
         fn()
     print("done")

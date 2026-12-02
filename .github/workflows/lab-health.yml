@@ -36,9 +36,18 @@ jobs:
           TIER=fast
           if [ "${{ github.event_name }}" != "push" ]; then TIER=full; fi
           python tools/check_labs.py --tier $TIER --out LAB_HEALTH_${{ matrix.versions }}.md
+      - name: Run the labs that need extra packages
+        if: github.event_name != 'push'
+        run: |
+          if [ "${{ matrix.versions }}" = "pinned" ]; then
+            pip install -r requirements-extra.txt
+          else
+            pip install --upgrade stim pymatching "qdk[qre]" cirq-core cirq-google qsimcirq pandas
+          fi
+          python tools/check_labs.py --tier extra --out LAB_HEALTH_EXTRA_${{ matrix.versions }}.md
       - name: Keep the report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lab-health-${{ matrix.versions }}
-          path: LAB_HEALTH_${{ matrix.versions }}.md
+          path: LAB_HEALTH*_${{ matrix.versions }}.md

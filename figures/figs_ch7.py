@@ -2,6 +2,7 @@
 import sys, json
 import numpy as np
 from figstyle import *
+import matplotlib.ticker
 OUT = sys.argv[1] if len(sys.argv) > 1 else "fig"
 D = json.load(open("data/lab7_results.json"))
 
@@ -99,7 +100,45 @@ def fig_7_5():
     ax.legend(loc="lower left", bbox_to_anchor=(-0.17, 1.0), ncol=3, frameon=False, columnspacing=0.8, handlelength=1.4)
     save(fig, OUT, "Fig_7_5_compilation_search")
 
+def fig_7_6():
+    S = json.load(open("data/lab7_surface_code_results.json"))
+    fig = plt.figure(figsize=(W, 4.0)); ax = fig.add_axes([0.17, 0.14, 0.80, 0.63])
+    sty = {3: ("o", GREY, "white", (0, (4, 2))), 5: ("s", c("quantum"), f("quantum"), "-"), 7: ("^", c("quantum"), c("quantum"), "-")}
+    for d in (3, 5, 7):
+        pts = [p for p in S["points"] if p["distance"] == d]
+        mk, col, mfc, ls = sty[d]
+        ax.plot([p["physical_error"] for p in pts], [p["logical_error_per_round"] for p in pts], marker=mk, ms=6, color=col, mfc=mfc, ls=ls,
+                lw=1.6, label=f"distance {d} ({pts[0]['physical_qubits']} qubits)")
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xticks([0.001, 0.002, 0.003, 0.005, 0.01]); ax.set_xticklabels(["0.001", "0.002", "0.003", "0.005", "0.01"])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_xlabel("Error probability of each physical operation"); ax.set_ylabel("Logical error per round")
+    ax.set_ylim(1e-6, 4e-2)
+    ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.21, 1.0), ncol=1, frameon=False, handlelength=2.2, labelspacing=0.25)
+    save(fig, OUT, "Fig_7_6_surface_code")
+
+def fig_7_7():
+    R = json.load(open("data/lab7_resource_estimate_results.json"))["rows"]
+    fig = plt.figure(figsize=(W, 3.6)); ax = fig.add_axes([0.17, 0.15, 0.80, 0.70])
+    for err, mk, col, mfc, ls, lab in [(1e-3, "o", GREY, "white", (0, (4, 2)), "one error in 1,000 operations"),
+                                       (1e-4, "s", c("quantum"), c("quantum"), "-", "one error in 10,000 operations")]:
+        rows = [r for r in R if r["physical_error"] == err]
+        ax.plot([r["spins"] for r in rows], [r["fewest_qubits"]["physical_qubits"] for r in rows], marker=mk, ms=6, color=col, mfc=mfc, ls=ls, lw=1.6, label=lab)
+    ax.plot([16, 400], [16, 400], color=INK, lw=0.9, ls=(0, (1, 2)))
+    ax.text(120, 48, "one physical qubit per spin", ha="center", va="top")
+    ax.set_xscale("log"); ax.set_yscale("log")
+    xs = [16, 36, 100, 196, 400]; ax.set_xticks(xs); ax.set_xticklabels([str(x) for x in xs])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_ylim(10, 2e7); ax.set_xlabel("Spins simulated (square lattice)"); ax.set_ylabel("Physical qubits needed")
+    ax.grid(True, color="#C5CBD2", lw=0.5, ls=(0, (1, 2))); ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.21, 1.0), ncol=1, frameon=False, handlelength=2.2, labelspacing=0.25)
+    save(fig, OUT, "Fig_7_7_resource_estimate")
+
+
 if __name__ == "__main__":
-    for fn in (fig_7_1, fig_7_2, fig_7_3, fig_7_4, fig_7_5):
+    for fn in (fig_7_1, fig_7_2, fig_7_3, fig_7_4, fig_7_5, fig_7_6, fig_7_7):
         fn()
     print("done")

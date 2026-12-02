@@ -1,0 +1,117 @@
+{
+ "source": "epoch_ai_data_centers_2026-12-02.csv",
+ "rows_in_table": 101,
+ "sites_with_current_compute": 81,
+ "countries": {
+  "United States": 79,
+  "China": 7,
+  "Malaysia": 4,
+  "Norway": 2,
+  "United Arab Emirates": 1,
+  "United Kingdom": 1,
+  "Indonesia": 1,
+  "Finland": 1,
+  "Australia": 1,
+  "France": 1,
+  "Portugal": 1,
+  "Iceland": 1,
+  "Sweden": 1
+ },
+ "largest": {
+  "name": "Colossus 2",
+  "h100e": 1475492.6730672056,
+  "power_mw": 1246.0,
+  "capital_cost_busd": 47.200972,
+  "run_120_days_ops": 6.051852418393127e+27,
+  "share_of_target": 0.03025926209196564
+ },
+ "all_sites": {
+  "h100e": 17313775.27777493,
+  "power_mw": 16285.031374,
+  "capital_cost_busd": 616.909558509868,
+  "run_120_days_ops": 7.101384825483632e+28,
+  "share_of_target": 0.3550692412741816
+ },
+ "target_run_ops": 2e+29,
+ "h100_needed_for_target": 48761687.20118838,
+ "watts_per_h100e": {
+  "median": 879.5555555555555,
+  "lower_quartile": 827.2093949044586,
+  "upper_quartile": 1193.442748091603,
+  "largest_site": 844.4636986301371,
+  "lab_8_3_assumption": 840.0
+ },
+ "sites_at_or_above_1_gw": 2,
+ "top10": [
+  {
+   "name": "Colossus 2",
+   "country": "United States",
+   "h100e": 1475492.6730672056,
+   "power_mw": 1246.0,
+   "watts_per_h100e": 844.4636986301371
+  },
+  {
+   "name": "OpenAI Stargate Abilene",
+   "country": "United States",
+   "h100e": 1018696.3112683172,
+   "power_mw": 824.0,
+   "watts_per_h100e": 808.8769841269842
+  },
+  {
+   "name": "Anthropic-Amazon New Carlisle",
+   "country": "United States",
+   "h100e": 818428.4992420415,
+   "power_mw": 1037.0,
+   "watts_per_h100e": 1267.0624262967146
+  },
+  {
+   "name": "Meta Prometheus",
+   "country": "United States",
+   "h100e": 770145.528044467,
+   "power_mw": 676.0,
+   "watts_per_h100e": 877.7561842324543
+  },
+  {
+   "name": "Microsoft Fairwater Atlanta",
+   "country": "United States",
+   "h100e": 768768.7220818596,
+   "power_mw": 636.0,
+   "watts_per_h100e": 827.2969252412922
+  },
+  {
+   "name": "Google Pryor (North)",
+   "country": "United States",
+   "h100e": 636685.1945426983,
+   "power_mw": 368.0,
+   "watts_per_h100e": 577.9936507936508
+  },
+  {
+   "name": "DayOne Nusajaya",
+   "country": "Malaysia",
+   "h100e": 583836.7862556847,
+   "power_mw": 473.0,
+   "watts_per_h100e": 810.1579262133973
+  },
+  {
+   "name": "DayOne Kempas",
+   "country": "Malaysia",
+   "h100e": 480638.7064173825,
+   "power_mw": 421.691664,
+   "watts_per_h100e": 877.3568553045468
+  },
+  {
+   "name": "Microsoft Fairwater Wisconsin",
+   "country": "United States",
+   "h100e": 445679.63617988885,
+   "power_mw": 369.0,
+   "watts_per_h100e": 827.9489795918367
+  },
+  {
+   "name": "Google Fort Wayne",
+   "country": "United States",
+   "h100e": 383021.72814552806,
+   "power_mw": 173.0,
+   "watts_per_h100e": 451.6715039577836
+  }
+ ]
+}
